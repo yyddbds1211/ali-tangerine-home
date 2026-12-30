@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<script defer src="index.js"></script><title>见到你真好 · 阿栗的小屋</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0e3437">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="见到你真好">
+<link rel="icon" href="index.icon.png" type="image/png">
+<link rel="apple-touch-icon" href="index.180x180.png">
+<link rel="manifest" href="index.manifest.json">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#0b282c;color:#fff2d6;width:100%;height:100%;font:16px system-ui,-apple-system,'PingFang SC',sans-serif;overflow:hidden;overscroll-behavior:none}
+main{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;place-items:center}
+#view{position:relative;overflow:hidden;touch-action:none}
+#canvas{display:block;width:100%!important;height:100%!important;outline:none;touch-action:none}
+button{font:600 16px system-ui;border:0;min-height:44px;border-radius:24px;color:#14383b;background:#ffce7e;padding:10px 26px;cursor:pointer}
+button:disabled{opacity:.6}
+[hidden]{display:none!important}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 44% 30%,#205053,#0b2b30);padding:16px;gap:12px;z-index:3}
+section img{width:64px;border-radius:16px;box-shadow:0 0 0 1px #f5d38b6a;transform:rotate(-5deg)}
+h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:2px}
+p{margin:0;max-width:36em;font-size:15px;line-height:1.6;color:#d3e9dc}
+progress{appearance:none;width:min(70vw,345px);height:7px;background:#416b66;border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-value{background:#ffcd7d}
+#paper{position:absolute;left:20%;top:30.8%;height:22.4%;width:60%;background:#fffaf0;border:none;resize:none;margin:0;outline:none;padding:5px;color:#214545;font:16px/1.42 system-ui,-apple-system,sans-serif;touch-action:auto}
+#done{position:absolute;top:4px;right:10px;z-index:2;display:none}
+#paper:focus{position:fixed;inset:0;height:var(--key,42vh);width:100%;padding:12px 126px 10px max(20px,env(safe-area-inset-left));border:2px solid #ffcd7d;border-radius:14px;z-index:1}
+#paper:focus+#done{display:block;position:fixed;right:max(10px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top))}
+#rotate{display:none;z-index:4}
+@media(orientation:portrait){#rotate{display:flex}}
+@media(max-height:285px){section{gap:6px}section img{display:none}}
+
+#rotate{padding:0;background:#102f31;justify-content:start;gap:0;overflow:auto}
+#rotate .scene{width:100%;height:48svh;min-height:32vh;border-radius:0;box-shadow:none;object-fit:cover;object-position:50% 35%;transform:none;mask-image:linear-gradient(black 75%,transparent)}
+#rotate .copy{padding:0 25px max(16px, env(safe-area-inset-bottom));max-width:520px;margin:auto;position:relative;top:-12px}
+#rotate h1{font-size:clamp(1.9rem,7vw,3rem);margin:0 0 13px;letter-spacing:.09em}
+#rotate p{font-size:1rem;line-height:1.75;margin:9px auto}
+#rotate .orientation{color:#ffcb79;font-weight:650}
+#rotate a,#start a{color:#ffe5bb;text-underline-offset:4px;font-size:.91rem}
+#rotate .link{display:inline-block;padding:10px}
+#rotate .label{color:#cee5d5;font-size:.89rem;letter-spacing:.2em;margin-bottom:8px}
+@media(display-mode:standalone){#rotate .install{display:none}}
+#start h1{font-weight:720}
+#start p{font-size:1rem}
+#mobileProgress{color:#ffdda7!important;font-size:15px!important}
+#start{background:linear-gradient(90deg,#0d3033f5 6%,#0d3033de 27%,#0d303340 62%,#0d303300),url("home.jpg") center 46% /cover;align-items:start;text-align:left;padding:6vw max(6vw,env(safe-area-inset-left))}
+#start h1{font-size:clamp(1.65rem,4vw,3.75rem);text-shadow:0 2px 11px #142d32}
+#start img{width:clamp(42px,6vw,84px);border-radius:20%;margin-bottom:.6rem}
+#start #caption,#start #tip{font-size:clamp(.93rem,1.6vw,1.18rem);max-width:44vw;line-height:1.6;text-shadow:0 1px 4px #06282b}
+#start #caption{color:white}
+#start progress{width:min(36vw,360px)}
+@media(max-height:380px){#start{gap:6px;padding-top:5px;padding-bottom:5px}#start img{margin-bottom:2px}}
+.quick{display:flex;gap:10px;margin:3px 0 0;justify-content:center}
+.quick button{background:#143738dd;color:#ffefcd;border:1px solid #ffde9a80;font-size:clamp(14px,1.35vw,17px);padding:8px 15px;white-space:nowrap}
+.quick button[aria-pressed=true]{background:#ffce7e;color:#113834}
+@media(max-height:340px){#start img{display:none}#start{gap:7px}}
+@media(orientation:portrait){#rotate .scene{height:40svh}#rotate p.install{font-size:.9rem;line-height:1.5}#rotate .copy{padding-left:10px;padding-right:10px}}
+</style></head>
+<body><main><div id="view"><canvas width="1600" height="900" tabindex="0" id="canvas" aria-label="阿栗的小屋"></canvas>
+<textarea hidden id="paper" aria-label="给阿栗写信" maxlength="160" placeholder="阿栗，今天我想和你说……" spellcheck="false"></textarea>
+<button id="done">写好了</button>
+</div></main>
+<section id="start"><img src="index.180x180.png" alt=""><h1 id="title">见到你真好</h1>
+<p id="caption">正在为阿栗和小橘准备房间…</p><progress id="progress"></progress>
+<p id="tip">首次约 17 MB，进屋后想先做什么？</p>
+<div class="quick"><button type="button" aria-pressed="false" data-do="call">唤小橘过来</button><button type="button" aria-pressed="false" data-do="jump">小橘跳上沙发</button></div><button hidden id="again" onclick="location.reload()">回到小屋</button></section>
+<section id="rotate"><img class="scene" src="home.jpg" alt="阿栗在沙发上抱着小橘">
+<div class="copy"><div class="label">阿栗和小橘</div><h1>见到你真好</h1>
+<p class="orientation">请把设备横过来，进入小屋</p>
+<p class="install">想下次从主屏幕打开？<br>在 Safari 点「分享」，选择「添加到主屏幕」。添加后，第一次从图标打开时请保持联网。</p>
+<p id="mobileProgress" role="status">首次约 17 MB，请保持联网。</p><div class="quick"><button type="button" aria-pressed="false" data-do="call">唤小橘过来</button><button type="button" aria-pressed="false" data-do="jump">小橘跳上沙发</button></div><button id="mobileRetry" hidden onclick="location.reload()">重新连接</button></div></section>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), paper=$('paper'), canvas=$('canvas'), main=document.querySelector('main');
+function fit(){
+ const box=main.getBoundingClientRect(), w=Math.min(box.width,box.height*16/9);
+ if(document.activeElement!==paper)Object.assign($('view').style,{width:w+'px',height:w*9/16+'px'});
+ document.documentElement.style.setProperty('--key',Math.min((window.visualViewport||window).height||innerHeight,innerHeight*.52)+'px');
+}
+fit(); window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);
+paper.addEventListener('focus',fit); paper.addEventListener('blur',()=>{window.scrollTo(0,0);fit()});
+for(const t of ['keydown','keyup','keypress','paste','touchstart','touchmove','touchend'])paper.addEventListener(t,e=>e.stopPropagation());
+$('done').addEventListener('pointerdown',e=>{e.preventDefault();paper.blur();canvas.focus();});
+window.AliWeb={
+ write(body){paper.value=body;paper.hidden=false;fit()},
+ read(){return paper.value},
+ hide(){paper.blur();paper.hidden=true;canvas.focus();fit()},
+ park(free,persistent){
+  this.hide();
+  $('title').textContent=free?'阿栗和小橘在家等你':'小屋已暂停';
+  $('caption').textContent=free?'点「回到小屋」时，按离开的实际时长继续生活。':'下次回来，会从这一刻继续。';
+  $('progress').hidden=true;$('start').hidden=false;
+  $('tip').textContent='正在保存，请稍候…';
+  setTimeout(()=>{
+   $('tip').textContent=persistent?'存档保存在本机，可以离开此页。':'浏览器未提供持久存储，刷新后进度可能丢失。';
+   $('again').hidden=false;
+  },1800)
+ }
+};
+window.AliWeb.booted=false;
+window.AliWeb.requested='';
+window.AliWeb.paint=(text,size,bold)=>{
+ const c=document.createElement('canvas');
+ const ctx=c.getContext('2d');
+ const font=(bold?'bold ':'500 ')+(size*2)+'px system-ui,"PingFang SC","Microsoft YaHei",sans-serif';
+ ctx.font=font;
+ c.width=Math.min(3400,Math.ceil(ctx.measureText(text).width)+8);
+ c.height=Math.ceil(size*3);
+ ctx.font=font;
+ ctx.fillStyle='#fff';
+ ctx.fillText(text,4,size*2,c.width-8);
+ return c.toDataURL('image/png').split(',')[1];
+};
+for(const b of document.querySelectorAll('[data-do]'))b.onclick=()=>{
+ const value=AliWeb.requested===b.dataset.do?'':b.dataset.do;
+ AliWeb.requested=value;
+ for(const other of document.querySelectorAll('[data-do]'))other.setAttribute('aria-pressed',String(other.dataset.do===value));
+ $('tip').textContent=value?'进屋后执行，再点一下取消。':'首次约 17 MB，进屋后想先做什么？';
+};
+
+// Start the queue as the page is parsed, in parallel with the Godot script and worker.
+const groups={"index.wasm": {"type": "application/wasm", "size": 38034280, "parts": ["blocks/0dbadcb198a7d9d77210.bin", "blocks/db5fdbd9eb260bf89e07.bin", "blocks/dc944ffa3608ea8cf266.bin", "blocks/9ee5b9571b0f0292223a.bin", "blocks/2760ce1d0ee8cf216a4e.bin", "blocks/af9c4ff45d410620e78f.bin", "blocks/9740710f141324a65a0d.bin", "blocks/e534a1907c5cb33db55e.bin", "blocks/a88e710780e79af14398.bin"]}, "index.pck": {"type": "application/octet-stream", "size": 8021112, "parts": ["blocks/ab8b6468bea749584cd3.bin", "blocks/69ff887b5e5668376c83.bin", "blocks/aeaebae58afbf6859e78.bin", "blocks/2226cf1cfd399579930b.bin", "blocks/00956d6245f024c84cdc.bin", "blocks/867f892dbfcd279f12cd.bin", "blocks/8ef762fd0a470b0f7f5c.bin", "blocks/1c2716d4133812513a14.bin"]}},sizes={"blocks/0dbadcb198a7d9d77210.bin": 1048576, "blocks/db5fdbd9eb260bf89e07.bin": 1048576, "blocks/dc944ffa3608ea8cf266.bin": 1048576, "blocks/9ee5b9571b0f0292223a.bin": 1048576, "blocks/2760ce1d0ee8cf216a4e.bin": 1048576, "blocks/af9c4ff45d410620e78f.bin": 1048576, "blocks/9740710f141324a65a0d.bin": 1048576, "blocks/e534a1907c5cb33db55e.bin": 1048576, "blocks/a88e710780e79af14398.bin": 1044306, "blocks/ab8b6468bea749584cd3.bin": 1048576, "blocks/69ff887b5e5668376c83.bin": 1048576, "blocks/aeaebae58afbf6859e78.bin": 1048576, "blocks/2226cf1cfd399579930b.bin": 1048576, "blocks/00956d6245f024c84cdc.bin": 1048576, "blocks/867f892dbfcd279f12cd.bin": 1048576, "blocks/8ef762fd0a470b0f7f5c.bin": 1048576, "blocks/1c2716d4133812513a14.bin": 541265},fetchFile=window.fetch.bind(window);
+const fullSize=Object.values(sizes).reduce((s,n)=>s+n,0);
+const pieces=(async()=>{try{return await caches.open('threadlight-parts-'+new URL('.',location.href).href)}catch{return null}})();
+const names=['index.wasm','index.pck'];
+let failed=false,started=false,fetched=0,active=0,turn=0;
+const pending=new Map(), inflight=new Set();
+const systems=names.map(k=>({items:groups[k].parts,put:0,take:0}));
+const pause=t=>new Promise(done=>setTimeout(done,t));
+const waitlist=new Map(),meter=new Map();
+let paintFrame=0;
+function progress(){
+ if(failed||paintFrame||started)return;
+ paintFrame=requestAnimationFrame(()=>{
+  paintFrame=0;
+  if(failed||started)return;
+  let n=fetched;
+  for(const amount of meter.values())n+=amount;
+  n=Math.min(n,fullSize);
+  const pct=Math.floor(100*n/fullSize);
+  const status=(pct>=100?'正在打开小屋…':(waitlist.size?'正在重连　':'正在准备小屋　')+pct+'%');
+  $('caption').textContent=$('mobileProgress').textContent=status;
+  $('progress').max=fullSize;$('progress').value=n;
+ });
+}
+function fail(reason){
+ if(started||failed)return;
+ failed=true;
+ for(const c of inflight)c.abort();
+ $('caption').textContent='没能打开小屋';
+ $('tip').textContent=$('mobileProgress').textContent=reason;
+ $('again').hidden=$('mobileRetry').hidden=false;
+ $('again').textContent='重试';
+ for(const el of document.querySelectorAll('.quick'))el.hidden=true;
+}
+async function valid(name,data){
+ if(data.byteLength!==sizes[name])return false;
+ if(!window.crypto?.subtle)return true;
+ const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+ const sig=Array.from(digest.slice(0,10),b=>b.toString(16).padStart(2,'0')).join('');
+ return name==='blocks/'+sig+'.bin';
+}
+async function network(name,retry){
+ const ctrl=new AbortController();
+ inflight.add(ctrl);
+ let watch;
+ function arm(){clearTimeout(watch);watch=setTimeout(()=>ctrl.abort(),18000)}
+ try{
+  arm();
+  const resp=await fetchFile(name,{signal:ctrl.signal,cache:retry?'reload':'default'});
+  if(!resp.ok)throw Error('HTTP '+resp.status);
+  let data;
+  if(!resp.body){data=new Uint8Array(await resp.arrayBuffer())}
+  else{
+   const rd=resp.body.getReader();
+   data=new Uint8Array(sizes[name]);
+   let n=0;
+   for(;;){
+    const {value,done}=await rd.read();
+    if(done)break;
+    if(value.byteLength){arm();data.set(value,n);n+=value.byteLength;meter.set(name,n);progress()}
+   }
+   if(n!==data.length)throw Error('short response');
+  }
+  if(!await valid(name,data))throw Error('invalid file');
+  return data;
+ }finally{clearTimeout(watch);inflight.delete(ctrl)}
+}
+async function part(name){
+ const c=await pieces;
+ if(c)try{
+  const saved=await c.match(name);
+  if(saved){
+   const data=new Uint8Array(await saved.arrayBuffer());
+   if(await valid(name,data))return data;
+   await c.delete(name);
+  }
+ }catch{}
+ for(let i=0;!failed&&i<5;i++){
+  try{
+   const data=await network(name,i);
+   waitlist.delete(name);
+   if(c)try{await c.put(name,new Response(data,{headers:{'Content-Type':'application/octet-stream'}}))}catch{}
+   return data;
+  }catch(e){
+   meter.delete(name);waitlist.set(name,true);progress();
+   if(i!==4&&!failed)await pause(520*2**i);
+  }
+ }
+ throw Error('connection');
+}
+// Keep both streams moving when a request is slow. A stream holds at most six pieces.
+function pump(){
+ while(active<6&&!failed){
+  let pick=-1;
+  for(let j=0;j<2;j++){
+   const i=(turn+j)%2,s=systems[i];
+   if(s.put<s.items.length&&s.put-s.take<6){pick=i;break}
+  }
+  if(pick<0)return;
+  turn=1-pick;
+  const s=systems[pick],name=s.items[s.put++];active++;
+  const task=part(name).then(data=>{
+   meter.delete(name);fetched+=data.length;progress();
+   return data;
+  },()=>{fail('请检查网络后重试，已缓存的部分会保留。');return null})
+  .finally(()=>{active--;pump()});
+  pending.set(name,task);
+ }
+}
+window.fetch=async function(resource,init){
+ const url=new URL(resource instanceof Request?resource.url:resource,location.href),base=new URL('.',location.href).href;
+ const key=url.href.startsWith(base)?url.href.slice(base.length):'';
+ if(!Object.hasOwn(groups,key))return fetchFile(resource,init);
+ const group=groups[key],s=systems[names.indexOf(key)];
+ const stream=new ReadableStream({
+  async pull(ctrl){
+   if(s.take>=s.items.length){ctrl.close();return}
+   const name=s.items[s.take];
+   // A consumer can catch up while all slots are still serving the other stream.
+   while(!pending.has(name)&&!failed)await pause(16);
+   const data=await pending.get(name);
+   if(!data||failed){ctrl.error(Error('download interrupted'));return}
+   pending.delete(name);s.take++;pump();ctrl.enqueue(data);
+  }
+ }).pipeThrough(new DecompressionStream('gzip'));
+ return new Response(stream,{headers:{'Content-Type':group.type,'Content-Length':String(group.size)}});
+};
+if(typeof DecompressionStream!=='undefined'){progress();pump()}
+else fail('请更新 Safari 或 Chrome 后再打开。');
+
+const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 8021112, "index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
+config.serviceWorker='';
+async function launch(){
+ if(failed)return;
+ if(typeof Engine==='undefined')return fail('请联网后重试。');
+ if(Engine.getMissingFeatures({threads:false}).length)return fail('请在支持 WebGL 2 的 Safari 或 Chrome 打开。');
+ if('serviceWorker' in navigator && isSecureContext){
+  navigator.serviceWorker.register('index.service.worker.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+ }
+ const game=new Engine(config);
+ await game.startGame({canvas});
+ if(failed)return;
+ started=true;
+ window.AliWeb.booted=true;
+ document.querySelectorAll('.quick').forEach(el=>el.hidden=true);
+ $('mobileProgress').textContent='小屋已准备好，横过来就能玩。';
+ $('start').hidden=true;canvas.focus();fit();
+ performance.mark('ali-launched');
+}
+document.addEventListener('DOMContentLoaded',()=>launch().catch(()=>fail('请检查网络后重试，已缓存的部分会保留。')),{once:true});
+</script></body></html>

@@ -1,7 +1,8 @@
 'use strict';
-const assets=["home.jpg", "index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "index.js", "index.manifest.json"], prefix='threadlight-'+self.registration.scope+'-', bucket=prefix+'ali-cn-f6d75e3f4';
+const assets=["home.jpg", "index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "index.js", "index.manifest.json"], prefix='threadlight-'+self.registration.scope+'-', bucket=prefix+'ali-cn-5a870ee18a';
 const root=self.registration.scope;
-self.addEventListener('install',e=>e.waitUntil(caches.open(bucket).then(c=>c.addAll(assets.map(s=>new Request(new URL(s,root),{cache:'reload'}))))));
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('install',e=>e.waitUntil(caches.open(bucket).then(c=>c.addAll(assets.map(s=>new Request(new URL(s,root),{cache:s==='index.html'?'reload':'default'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith(prefix)&&name!==bucket){
   try{
@@ -18,7 +19,8 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!e.request.url.startsWith(root))return;
- const path=e.request.url.slice(root.length).split('?')[0]||'index.html';
+ let path=e.request.url.slice(root.length).split('?')[0]||'index.html';
+ if(path==='play.html')path='index.html';
  if(!assets.includes(path))return;
  let settle;
  e.waitUntil(new Promise(r=>settle=r));
