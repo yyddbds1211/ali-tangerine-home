@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8">
+<head>
+<meta name="ali-version" content="0.13.0"><meta charset="utf-8">
 <script defer src="index.js"></script><title>见到你真好 · 阿栗的小屋</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0e3437">
@@ -54,24 +55,50 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
 #start progress{width:min(36vw,360px)}
 @media(max-height:380px){#start{gap:6px;padding-top:5px;padding-bottom:5px}#start img{margin-bottom:2px}}
 .quick{display:flex;gap:10px;margin:3px 0 0;justify-content:center}
-.quick button{background:#143738dd;color:#ffefcd;border:1px solid #ffde9a80;font-size:clamp(14px,1.35vw,17px);padding:8px 15px;white-space:nowrap}
+.quick button{background:#143738dd;color:#ffefcd;border:1px solid #ffde9a80;font-size:clamp(14px,1.35vw,17px);padding:9px clamp(8px,2vw,15px);white-space:nowrap}
 .quick button[aria-pressed=true]{background:#ffce7e;color:#113834}
 @media(max-height:340px){#start img{display:none}#start{gap:7px}}
 @media(orientation:portrait){#rotate .scene{height:40svh}#rotate p.install{font-size:.9rem;line-height:1.5}#rotate .copy{padding-left:10px;padding-right:10px}}
+#photos{position:fixed;inset:0;background:linear-gradient(145deg,#07212beb,#134348f5);z-index:6;display:flex;align-items:center;justify-content:center;gap:clamp(17px,4vw,70px);padding:14px max(18px,env(safe-area-inset-right)) 14px max(18px,env(safe-area-inset-left));overflow:auto}
+#photos figure{margin:0;padding:clamp(7px,1.2vw,17px);background:#fff4da;color:#1d4546;border-radius:5px;box-shadow:0 13px 30px #02110f83;max-width:64vw;max-height:90vh;transform:rotate(-1.1deg)}
+#memory{display:block;width:100%;max-height:calc(86vh - 56px);object-fit:contain;border-radius:2px;-webkit-touch-callout:default}
+#photos figcaption{display:flex;justify-content:space-between;padding:8px 4px 0;margin:0;font-size:clamp(12px,1.76vw,20px)}
+#photos figcaption span:first-child{font-weight:700;letter-spacing:.18em}
+#photos aside{display:grid;gap:clamp(8px,1.56vh,18px);width:clamp(156px,23vw,276px)}
+#photos h2{margin:0;color:#ffedc9;letter-spacing:.09em;font-size:clamp(18px,2.67vw,28px)}
+#photos p{font-size:clamp(13px,1.62vw,17px);line-height:1.52}
+#photos button,#downloadPhoto{font:600 clamp(15px,1.89vw,20px) system-ui;color:#153635;background:#ffd288;cursor:pointer;min-height:44px;display:grid;place-items:center;border-radius:26px;text-decoration:none;padding:7px 14px}
+#photos button{color:#fff1d3;border:1px solid #eed29aab;background:#214c4d}
+#photos button:hover{background:#326563}
+#downloadPhoto:hover{background:#ffdf9f}
+@media(orientation:portrait){#photos{flex-direction:column;gap:22px}#photos figure{max-width:88vw}#photos aside{width:76vw;gap:12px}}
+@media(max-height:270px){#photos h2,#photos p{display:none}}
+@media(prefers-reduced-motion:no-preference){#photos:not([hidden]) figure{animation:develop .25s ease-out both}@keyframes develop{from{opacity:.05;transform:rotate(0) scale(.92)}}}
 </style></head>
 <body><main><div id="view"><canvas width="1600" height="900" tabindex="0" id="canvas" aria-label="阿栗的小屋"></canvas>
 <textarea hidden id="paper" aria-label="给阿栗写信" maxlength="160" placeholder="阿栗，今天我想和你说……" spellcheck="false"></textarea>
 <button id="done">写好了</button>
 </div></main>
+<div role="dialog" aria-modal="true" aria-labelledby="printTitle" id="photos" hidden>
+ <figure><img id="memory" alt="刚刚拍下的游戏画面"><figcaption><span>见到你真好</span><span id="printDay"></span></figcaption></figure>
+ <aside>
+  <h2 id="printTitle">小屋留影</h2>
+  <p>照片只在这台设备上。也可以长按图片，存到相册。</p>
+  <a id="downloadPhoto" download>保存照片</a>
+  <button id="noControls" type="button">隐藏界面</button>
+  <button id="backPhoto" type="button">回到游戏</button>
+ </aside>
+</div>
+
 <section id="start"><img src="index.180x180.png" alt=""><h1 id="title">见到你真好</h1>
 <p id="caption">正在为阿栗和小橘准备房间…</p><progress id="progress"></progress>
-<p id="tip">首次约 17 MB，进屋后想先做什么？</p>
-<div class="quick"><button type="button" aria-pressed="false" data-do="call">唤小橘过来</button><button type="button" aria-pressed="false" data-do="jump">小橘跳上沙发</button></div><button hidden id="again" onclick="location.reload()">回到小屋</button></section>
+<p id="tip">首次约 18 MB，进屋后想先做什么？</p>
+<div class="quick"><button type="button" aria-pressed="false" data-do="greenhouse">去屋顶暖房</button><button type="button" aria-pressed="false" data-do="call">唤小橘</button><button type="button" aria-pressed="false" data-do="jump">跳上沙发</button></div><button hidden id="again" onclick="location.reload()">回到小屋</button></section>
 <section id="rotate"><img class="scene" src="home.jpg" alt="阿栗在沙发上抱着小橘">
 <div class="copy"><div class="label">阿栗和小橘</div><h1>见到你真好</h1>
 <p class="orientation">请把设备横过来，进入小屋</p>
 <p class="install">想下次从主屏幕打开？<br>在 Safari 点「分享」，选择「添加到主屏幕」。添加后，第一次从图标打开时请保持联网。</p>
-<p id="mobileProgress" role="status">首次约 17 MB，请保持联网。</p><div class="quick"><button type="button" aria-pressed="false" data-do="call">唤小橘过来</button><button type="button" aria-pressed="false" data-do="jump">小橘跳上沙发</button></div><button id="mobileRetry" hidden onclick="location.reload()">重新连接</button></div></section>
+<p id="mobileProgress" role="status">首次约 18 MB，请保持联网。</p><div class="quick"><button type="button" aria-pressed="false" data-do="greenhouse">去屋顶暖房</button><button type="button" aria-pressed="false" data-do="call">唤小橘</button><button type="button" aria-pressed="false" data-do="jump">跳上沙发</button></div><button id="mobileRetry" hidden onclick="location.reload()">重新连接</button></div></section>
 
 <script>
 'use strict';
@@ -119,11 +146,39 @@ for(const b of document.querySelectorAll('[data-do]'))b.onclick=()=>{
  const value=AliWeb.requested===b.dataset.do?'':b.dataset.do;
  AliWeb.requested=value;
  for(const other of document.querySelectorAll('[data-do]'))other.setAttribute('aria-pressed',String(other.dataset.do===value));
- $('tip').textContent=value?'进屋后执行，再点一下取消。':'首次约 17 MB，进屋后想先做什么？';
+ $('tip').textContent=value?'进屋后执行，再点一下取消。':'首次约 18 MB，进屋后想先做什么？';
 };
 
+AliWeb.photoChoice='';
+AliWeb.printPhoto=(data,roof,day,time)=>{
+ AliWeb.photoChoice='';
+ const src='data:image/jpeg;base64,'+data;
+ $('printTitle').textContent=roof?'暖房留影':'小屋留影';
+ $('printDay').textContent='第 '+day+' 天　'+time;
+ $('memory').src=src;
+ $('downloadPhoto').href=src;
+ $('downloadPhoto').download='Ali-'+(roof?'Garden':'Home')+'-'+day+'-'+String(time).replace(':','')+'.jpg';
+ $('photos').hidden=false;
+ $('backPhoto').focus({preventScroll:true});
+};
+function finishPhoto(action){
+ if($('photos').hidden)return;
+ $('photos').hidden=true;
+ $('memory').removeAttribute('src');
+ $('downloadPhoto').removeAttribute('href');
+ AliWeb.photoChoice=action;
+ canvas.focus();
+}
+$('backPhoto').onclick=()=>finishPhoto('back');
+$('noControls').onclick=()=>finishPhoto('hide');
+$('photos').addEventListener('keydown',e=>{
+ e.stopPropagation();
+ if(e.key==='Escape'){e.preventDefault();finishPhoto('back')}
+});
+for(const t of ['keyup','keypress','pointerdown','pointerup','touchstart','touchmove','touchend','mousedown','mouseup','wheel'])$('photos').addEventListener(t,e=>e.stopPropagation());
+
 // Start the queue as the page is parsed, in parallel with the Godot script and worker.
-const groups={"index.wasm": {"type": "application/wasm", "size": 38034280, "parts": ["blocks/0dbadcb198a7d9d77210.bin", "blocks/db5fdbd9eb260bf89e07.bin", "blocks/dc944ffa3608ea8cf266.bin", "blocks/9ee5b9571b0f0292223a.bin", "blocks/2760ce1d0ee8cf216a4e.bin", "blocks/af9c4ff45d410620e78f.bin", "blocks/9740710f141324a65a0d.bin", "blocks/e534a1907c5cb33db55e.bin", "blocks/a88e710780e79af14398.bin"]}, "index.pck": {"type": "application/octet-stream", "size": 8021112, "parts": ["blocks/ab8b6468bea749584cd3.bin", "blocks/69ff887b5e5668376c83.bin", "blocks/aeaebae58afbf6859e78.bin", "blocks/2226cf1cfd399579930b.bin", "blocks/00956d6245f024c84cdc.bin", "blocks/867f892dbfcd279f12cd.bin", "blocks/8ef762fd0a470b0f7f5c.bin", "blocks/1c2716d4133812513a14.bin"]}},sizes={"blocks/0dbadcb198a7d9d77210.bin": 1048576, "blocks/db5fdbd9eb260bf89e07.bin": 1048576, "blocks/dc944ffa3608ea8cf266.bin": 1048576, "blocks/9ee5b9571b0f0292223a.bin": 1048576, "blocks/2760ce1d0ee8cf216a4e.bin": 1048576, "blocks/af9c4ff45d410620e78f.bin": 1048576, "blocks/9740710f141324a65a0d.bin": 1048576, "blocks/e534a1907c5cb33db55e.bin": 1048576, "blocks/a88e710780e79af14398.bin": 1044306, "blocks/ab8b6468bea749584cd3.bin": 1048576, "blocks/69ff887b5e5668376c83.bin": 1048576, "blocks/aeaebae58afbf6859e78.bin": 1048576, "blocks/2226cf1cfd399579930b.bin": 1048576, "blocks/00956d6245f024c84cdc.bin": 1048576, "blocks/867f892dbfcd279f12cd.bin": 1048576, "blocks/8ef762fd0a470b0f7f5c.bin": 1048576, "blocks/1c2716d4133812513a14.bin": 541265},fetchFile=window.fetch.bind(window);
+const groups={"index.wasm": {"type": "application/wasm", "size": 38034280, "parts": ["blocks/0dbadcb198a7d9d77210.bin", "blocks/db5fdbd9eb260bf89e07.bin", "blocks/dc944ffa3608ea8cf266.bin", "blocks/9ee5b9571b0f0292223a.bin", "blocks/2760ce1d0ee8cf216a4e.bin", "blocks/af9c4ff45d410620e78f.bin", "blocks/9740710f141324a65a0d.bin", "blocks/e534a1907c5cb33db55e.bin", "blocks/a88e710780e79af14398.bin"]}, "index.pck": {"type": "application/octet-stream", "size": 8735632, "parts": ["blocks/6a9c990899bbec2b6d64.bin", "blocks/ebb0c9284f0b7041dcc1.bin", "blocks/c524dee5cb71c6b3f028.bin", "blocks/6da28c3cd8ddccfdeb5b.bin", "blocks/5439559ff0ebca726426.bin", "blocks/d8f302c421d917a82405.bin", "blocks/2baa35b61db3b49ec86d.bin", "blocks/dd796b9195247252d9a3.bin", "blocks/f9a96a3aee385167492a.bin"]}},sizes={"blocks/0dbadcb198a7d9d77210.bin": 1048576, "blocks/db5fdbd9eb260bf89e07.bin": 1048576, "blocks/dc944ffa3608ea8cf266.bin": 1048576, "blocks/9ee5b9571b0f0292223a.bin": 1048576, "blocks/2760ce1d0ee8cf216a4e.bin": 1048576, "blocks/af9c4ff45d410620e78f.bin": 1048576, "blocks/9740710f141324a65a0d.bin": 1048576, "blocks/e534a1907c5cb33db55e.bin": 1048576, "blocks/a88e710780e79af14398.bin": 1044306, "blocks/6a9c990899bbec2b6d64.bin": 1048576, "blocks/ebb0c9284f0b7041dcc1.bin": 1048576, "blocks/c524dee5cb71c6b3f028.bin": 1048576, "blocks/6da28c3cd8ddccfdeb5b.bin": 1048576, "blocks/5439559ff0ebca726426.bin": 1048576, "blocks/d8f302c421d917a82405.bin": 1048576, "blocks/2baa35b61db3b49ec86d.bin": 1048576, "blocks/dd796b9195247252d9a3.bin": 1048576, "blocks/f9a96a3aee385167492a.bin": 196777},fetchFile=window.fetch.bind(window);
 const fullSize=Object.values(sizes).reduce((s,n)=>s+n,0);
 const pieces=(async()=>{try{return await caches.open('threadlight-parts-'+new URL('.',location.href).href)}catch{return null}})();
 const names=['index.wasm','index.pck'];
@@ -253,7 +308,7 @@ window.fetch=async function(resource,init){
 if(typeof DecompressionStream!=='undefined'){progress();pump()}
 else fail('请更新 Safari 或 Chrome 后再打开。');
 
-const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 8021112, "index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
+const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 8735632, "index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
 config.serviceWorker='';
 async function launch(){
  if(failed)return;
