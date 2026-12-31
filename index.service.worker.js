@@ -1,5 +1,5 @@
 'use strict';
-const assets=["home.jpg", "index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "index.js", "index.manifest.json"], prefix='threadlight-'+self.registration.scope+'-', bucket=prefix+'ali-cn-a5d302a855';
+const assets=["home.jpg", "index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "index.js", "index.manifest.json"], prefix='threadlight-'+self.registration.scope+'-', bucket=prefix+'ali-cn-7481daa5dd';
 const root=self.registration.scope;
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('install',e=>e.waitUntil(caches.open(bucket).then(c=>c.addAll(assets.map(s=>new Request(new URL(s,root),{cache:s==='index.html'?'reload':'default'}))))));
