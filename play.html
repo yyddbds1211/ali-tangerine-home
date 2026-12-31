@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="ali-version" content="0.16.0"><meta charset="utf-8">
-<script defer src="index.js"></script><title>见到你真好 · 阿栗的小屋</title>
+<meta name="ali-version" content="0.17.0"><meta charset="utf-8">
+<script defer src="index.js"></script><title>阿栗和小橘 · 岁岁红妆</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0e3437">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,35 +30,37 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
 #done{position:absolute;top:4px;right:10px;z-index:2;display:none}
 #paper:focus{position:fixed;inset:0;height:var(--key,42vh);width:100%;padding:12px 126px 10px max(20px,env(safe-area-inset-left));border:2px solid #ffcd7d;border-radius:14px;z-index:1}
 #paper:focus+#done{display:block;position:fixed;right:max(10px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top))}
+.defs{position:absolute;overflow:hidden;width:0;height:0;pointer-events:none}
+#start,#rotate{background:linear-gradient(166deg,#459491,#95c9af 33%,#ffdd9d 72%);padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:16px;overflow:auto;justify-content:center}
 #rotate{display:none;z-index:4}
-@media(orientation:portrait){#rotate{display:flex}}
-@media(max-height:285px){section{gap:6px}section img{display:none}}
+@media (orientation:portrait){#rotate{display:flex}}
+.hills{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.arrival{width:min(320px,calc(100vw - 32px));border-radius:29px;color:#4a3428;border:2px solid #d9a441;box-shadow:0 9px 0 #4a342820,0 20px 70px #204c4640;position:relative;padding:14px 16px 17px;background:#fff8e7;display:flex;flex-direction:column;align-items:center;gap:9px}
+.arrival:before,.arrival:after{content:"";position:absolute;top:12px;left:18px;width:6px;height:6px;border-radius:50%;background:#edbd63}
+.arrival:after{right:18px;left:auto}
+.logotype{display:flex;align-items:center;justify-content:center;gap:7px}
+.logotype .kitten{width:50px;height:50px}
+.logotype h1{font:750 22px system-ui;letter-spacing:2px;color:#4a3428}
+.arrival p{font:500 14px/1.45 system-ui;color:#735941}
+.arrival #caption,.arrival #mobileProgress{font-weight:650;color:#2f6b5a}
+.arrival progress{appearance:none;-webkit-appearance:none;border:0;height:4px;width:96%;border-radius:6px;overflow:hidden;background:#f1e4c9;color:#d9a441;margin:0 0 2px}
+.arrival progress::-webkit-progress-bar{background:#f1e4c9}
+.arrival progress::-webkit-progress-value{background:#d9a441;border-radius:6px}
+.arrival progress::-moz-progress-bar{background:#d9a441;border-radius:6px}
+.arrival .quick{display:grid;grid-template-columns:.76fr 1fr 1fr 1.16fr;gap:4px;width:100%}
+.arrival button{font:650 15px system-ui;min-height:44px;white-space:nowrap;background:#2f7562;color:#fff8e7;padding:9px 15px}
+.arrival .quick button{padding:6px 3px;font-size:14px;background:#f4e5cc;border:1px solid #edd5af;color:#4a3428;border-radius:15px}
+.arrival .quick button[aria-pressed=true]{color:#fff8e7;background:#2f7562;border-color:#2f7562}
+.arrival .quick button[data-do=festival]{border-color:#c36955;color:#921e2e;background:#ffe6d3}
+.arrival .quick button[data-do=festival][aria-pressed=true]{background:#a62c34;color:#fff8e7;border-color:#a62c34}
+.arrival .quick button:focus-visible{outline:2px solid #397a62;outline-offset:2px}
+.arrival .orientation{font-size:16px;font-weight:bold;color:#2f7562}
+.orientation span{font-size:1.34em;vertical-align:-1px}
+#rotate .install{color:#fff6dc;padding:10px 12px;font-size:14px;position:relative;line-height:1.5;background:#234e47d9;border-radius:19px;max-width:270px}
+@media(display-mode:standalone),(max-height:460px){#rotate .install{display:none}}
+@media(max-height:285px){.arrival{gap:4px;padding:8px 14px}.logotype .kitten{height:34px}}
+@media (orientation:portrait){.hills{height:58%;top:auto}#rotate{background:linear-gradient(#448b89,#98c6b3 49%,#ffe8b6)}}
 
-#rotate{padding:0;background:#102f31;justify-content:start;gap:0;overflow:auto}
-#rotate .scene{width:100%;height:48svh;min-height:32vh;border-radius:0;box-shadow:none;object-fit:cover;object-position:50% 35%;transform:none;mask-image:linear-gradient(black 75%,transparent)}
-#rotate .copy{padding:0 25px max(16px, env(safe-area-inset-bottom));max-width:520px;margin:auto;position:relative;top:-12px}
-#rotate h1{font-size:clamp(1.9rem,7vw,3rem);margin:0 0 13px;letter-spacing:.09em}
-#rotate p{font-size:1rem;line-height:1.75;margin:9px auto}
-#rotate .orientation{color:#ffcb79;font-weight:650}
-#rotate a,#start a{color:#ffe5bb;text-underline-offset:4px;font-size:.91rem}
-#rotate .link{display:inline-block;padding:10px}
-#rotate .label{color:#cee5d5;font-size:.89rem;letter-spacing:.2em;margin-bottom:8px}
-@media(display-mode:standalone){#rotate .install{display:none}}
-#start h1{font-weight:720}
-#start p{font-size:1rem}
-#mobileProgress{color:#ffdda7!important;font-size:15px!important}
-#start{background:linear-gradient(90deg,#0d3033f5 6%,#0d3033de 27%,#0d303340 62%,#0d303300),url("home.jpg") center 46% /cover;align-items:start;text-align:left;padding:6vw max(6vw,env(safe-area-inset-left))}
-#start h1{font-size:clamp(1.65rem,4vw,3.75rem);text-shadow:0 2px 11px #142d32}
-#start img{width:clamp(42px,6vw,84px);border-radius:20%;margin-bottom:.6rem}
-#start #caption,#start #tip{font-size:clamp(.93rem,1.6vw,1.18rem);max-width:44vw;line-height:1.6;text-shadow:0 1px 4px #06282b}
-#start #caption{color:white}
-#start progress{width:min(36vw,360px)}
-@media(max-height:380px){#start{gap:6px;padding-top:5px;padding-bottom:5px}#start img{margin-bottom:2px}}
-.quick{display:flex;gap:10px;margin:3px 0 0;justify-content:center}
-.quick button{background:#143738dd;color:#ffefcd;border:1px solid #ffde9a80;font-size:clamp(14px,1.35vw,17px);padding:9px clamp(8px,2vw,15px);white-space:nowrap}
-.quick button[aria-pressed=true]{background:#ffce7e;color:#113834}
-@media(max-height:340px){#start img{display:none}#start{gap:7px}}
-@media(orientation:portrait){#rotate .scene{height:40svh}#rotate p.install{font-size:.9rem;line-height:1.5}#rotate .copy{padding-left:10px;padding-right:10px}}
 #photos{position:fixed;inset:0;background:linear-gradient(145deg,#07212beb,#134348f5);z-index:6;display:flex;align-items:center;justify-content:center;gap:clamp(17px,4vw,70px);padding:14px max(18px,env(safe-area-inset-right)) 14px max(18px,env(safe-area-inset-left));overflow:auto}
 #photos figure{margin:0;padding:clamp(7px,1.2vw,17px);background:#fff4da;color:#1d4546;border-radius:5px;box-shadow:0 13px 30px #02110f83;max-width:64vw;max-height:90vh;transform:rotate(-1.1deg)}
 #memory{display:block;width:100%;max-height:calc(86vh - 56px);object-fit:contain;border-radius:2px;-webkit-touch-callout:default}
@@ -90,16 +92,66 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
  </aside>
 </div>
 
-<section id="start"><img src="index.180x180.png" alt=""><h1 id="title">见到你真好</h1>
-<p id="caption">正在为阿栗和小橘准备房间…</p><progress id="progress"></progress>
-<p id="tip">首次约 20 MB，进屋后想先做什么？</p>
-<div class="quick"><button type="button" aria-pressed="false" data-do="greenhouse">去屋顶暖房</button><button type="button" aria-pressed="false" data-do="call">唤小橘</button><button type="button" aria-pressed="false" data-do="jump">跳上沙发</button></div><button hidden id="again" onclick="location.reload()">回到小屋</button></section>
-<section id="rotate"><img class="scene" src="home.jpg" alt="阿栗在沙发上抱着小橘">
-<div class="copy"><div class="label">阿栗和小橘 · 0.16.0</div><h1>见到你真好</h1>
-<p class="orientation">请把设备横过来，进入小屋</p>
-<p class="install">想下次从主屏幕打开？<br>在 Safari 点「分享」，选择「添加到主屏幕」。添加后，第一次从图标打开时请保持联网。</p>
-<p id="mobileProgress" role="status">首次约 20 MB，请保持联网。</p><div class="quick"><button type="button" aria-pressed="false" data-do="greenhouse">去屋顶暖房</button><button type="button" aria-pressed="false" data-do="call">唤小橘</button><button type="button" aria-pressed="false" data-do="jump">跳上沙发</button></div><button id="mobileRetry" hidden onclick="location.reload()">重新连接</button></div></section>
-
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="kitten" viewBox="0 0 80 80">
+   <path fill="#eb8739" stroke="#894832" stroke-width="2.6" d="M11 38Q5 8 12 8Q21 11 29 19Q40 15 51 19Q68 4 70 10Q73 22 69 39C79 78 1 78 11 38"/>
+   <path fill="#f7ba92" d="M12 15L25 24L15 32ZM68 15L55 24L65 32Z"/>
+   <path fill="#fff3dc" d="M12 47Q23 45 33 35Q40 29 47 35Q57 45 68 47C65 71 15 71 12 47"/>
+   <path d="M33 21l1 5m6-6v8m7-7-1 5" stroke-linecap="round" stroke="#aa562d" stroke-width="3.8"/>
+   <g stroke="#4a3428" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <path d="M21 42q4-9 9 0m20 0q5-9 9 0M40 49Q36 55 33 50M40 49Q44 55 47 50M20 50l-14-2m15 6L9 58m51-8 14-2m-15 6 12 4"/>
+   </g>
+   <path fill="#d96851" d="M35 45q5-3 10 0l-5 5z"/>
+   <path fill="#2f7562" d="M40 64Q16 53 27 74L40 68Q64 78 53 57Z"/>
+   <circle cx="40" cy="66" r="6" fill="#f6bb46"/>
+  </symbol>
+  <symbol id="hill" viewBox="0 0 820 430">
+   <circle cx="658" cy="91" r="44" fill="#ffe4a5"/>
+   <path fill="#77ae91" d="M0 231 Q120 125 220 209 T445 215 Q550 118 672 184 T820 148 V430H0Z"/>
+   <path fill="#508e74" d="M0 281 Q143 196 268 266 T539 246 T820 215 V430H0Z"/>
+   <path fill="#2b685e" d="M0 256 Q186 329 401 273 T820 288 V430H0Z"/>
+   <path fill="#70b5b5" d="M646 249Q478 291 603 312Q746 336 634 434H147Q247 359 480 329 Q558 319 536 311Q393 274 646 249Z"/>
+   <g fill="none" stroke="#cef4df" stroke-width="3" stroke-linecap="round" opacity=".58"><path d="M492 358h35m-63 9h27m79 37h18m-239-8h39m7 8h14m18-15h27m110-17h12M627 343h12"/></g>
+   <g id="tree"><path fill="#255b50" d="M77 328v-73C30 272 23 200 56 190Q41 141 82 126Q128 133 120 183Q171 241 93 256L96 326Z"/>
+    <path d="M85 328V181M85 231l-26-28M85 212l20-18" fill="none" stroke="#624736" stroke-width="7" stroke-linecap="round"/><circle fill="#f0974e" cx="61" cy="179" r="7"/><circle fill="#eec067" cx="111" cy="224" r="8"/>
+   </g>
+   <use href="#tree" transform="translate(705 140) scale(.6)"/>
+   <use href="#tree" transform="translate(622 92) scale(.74)"/>
+   <use href="#tree" transform="translate(95 154) scale(.59)"/>
+   <path d="M0 430V369q25-52 69-10q16-59 66-26q62-21 69 34q83 4 85 63M820 430V326q-63-44-70 26q-66-40-91 32q-46-5-54 46Z" fill="#204e47"/>
+   <path d="M0 18Q177 83 410 36Q612 88 820 19" fill="none" stroke="#815530" stroke-width="2"/>
+   <g fill="#fff4cc" stroke="#d5a252" stroke-width="2">
+    <circle cx="49" cy="36" r="6"/><circle cx="112" cy="49" r="6"/><circle cx="177" cy="58" r="6"/><circle cx="245" cy="59" r="6"/><circle cx="572" cy="60" r="6"/><circle cx="649" cy="59" r="6"/><circle cx="714" cy="50" r="6"/><circle cx="778" cy="35" r="6"/>
+   </g>
+   <g fill="#ffcf70"><circle cx="160" cy="362" r="5"/><circle cx="199" cy="383" r="3"/><circle cx="728" cy="363" r="6"/><circle cx="754" cy="376" r="4"/><circle cx="31" cy="390" r="5"/></g>
+  </symbol>
+ </defs>
+</svg>
+<section id="start">
+ <svg class="hills" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 820 430"><use href="#hill"/></svg>
+ <div class="arrival">
+  <div class="logotype"><svg class="kitten" aria-hidden="true"><use href="#kitten"/></svg><h1 id="title">阿栗和小橘</h1></div>
+  <p id="caption" role="status">正在准备小屋…</p>
+  <progress id="progress" aria-label="下载进度"></progress>
+  <p id="tip">首次约 25 MB · 可先选去处</p>
+  <div class="quick" role="group" aria-label="先去哪儿"><button type="button" aria-pressed="true" data-do="">小屋</button><button type="button" aria-pressed="false" data-do="greenhouse">屋顶暖房</button><button type="button" aria-pressed="false" data-do="brook">溪畔花园</button><button type="button" aria-pressed="false" data-do="festival">新年限定</button></div>
+  <button hidden id="again" onclick="location.reload()">回到小屋</button>
+ </div>
+</section>
+<section id="rotate">
+ <svg class="hills" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 820 430"><use href="#hill"/></svg>
+ <div class="arrival">
+  <div class="logotype"><svg class="kitten" aria-hidden="true"><use href="#kitten"/></svg><h1>阿栗和小橘</h1></div>
+  <p id="mobileProgress" role="status">正在准备小屋…</p>
+  <progress id="vertical" aria-label="下载进度"></progress>
+  <p id="mobileTip">首次约 25 MB · 可先选去处</p>
+  <div class="quick" role="group" aria-label="先去哪儿"><button type="button" aria-pressed="true" data-do="">小屋</button><button type="button" aria-pressed="false" data-do="greenhouse">屋顶暖房</button><button type="button" aria-pressed="false" data-do="brook">溪畔花园</button><button type="button" aria-pressed="false" data-do="festival">新年限定</button></div>
+  <button id="mobileRetry" hidden onclick="location.reload()">重新连接</button>
+  <p class="orientation"><span aria-hidden="true">↻</span> 横过屏幕就能玩</p>
+ </div>
+ <p class="install">在 Safari 里点分享，选择<br>「添加到主屏幕」可保存入口。</p>
+</section>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), paper=$('paper'), canvas=$('canvas'), main=document.querySelector('main');
@@ -117,7 +169,7 @@ window.AliWeb={
  read(){return paper.value},
  hide(){paper.blur();paper.hidden=true;canvas.focus();fit()},
  park(free,persistent){
-  this.hide();
+  this.hide(); document.querySelectorAll('.quick').forEach(el=>el.hidden=true);
   $('title').textContent=free?'阿栗和小橘在家等你':'小屋已暂停';
   $('caption').textContent=free?'点「回到小屋」时，按离开的实际时长继续生活。':'下次回来，会从这一刻继续。';
   $('progress').hidden=true;$('start').hidden=false;
@@ -149,22 +201,25 @@ window.AliWeb.paint=(text,size,bold)=>{
  ctx.fillText(text,4,size*2,c.width-8);
  return c.toDataURL('image/png').split(',')[1];
 };
-for(const b of document.querySelectorAll('[data-do]'))b.onclick=()=>{
- const value=AliWeb.requested===b.dataset.do?'':b.dataset.do;
+function destination(value){
  AliWeb.requested=value;
  for(const other of document.querySelectorAll('[data-do]'))other.setAttribute('aria-pressed',String(other.dataset.do===value));
- $('tip').textContent=value?'进屋后执行，再点一下取消。':'首次约 20 MB，进屋后想先做什么？';
-};
+ const msg=value==='face'?'照照镜子，给阿栗捏脸':value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次约 25 MB · 可先选去处';
+ $('tip').textContent=$('mobileTip').textContent=msg;
+}
+for(const b of document.querySelectorAll('[data-do]'))b.onclick=()=>destination(b.dataset.do);
+const initialPlace = new URLSearchParams(location.search).get('to');
+if(['brook','greenhouse','festival','face'].includes(initialPlace))destination(initialPlace);
 
 AliWeb.photoChoice='';
-AliWeb.printPhoto=(data,roof,day,time)=>{
+AliWeb.printPhoto=(data,roof,day,time,river)=>{
  AliWeb.photoChoice='';
  const src='data:image/jpeg;base64,'+data;
- $('printTitle').textContent=roof?'暖房留影':'小屋留影';
+ $('printTitle').textContent=river?'溪畔留影':roof?'暖房留影':'小屋留影';
  $('printDay').textContent='第 '+day+' 天　'+time;
  $('memory').src=src;
  $('downloadPhoto').href=src;
- $('downloadPhoto').download='Ali-'+(roof?'Garden':'Home')+'-'+day+'-'+String(time).replace(':','')+'.jpg';
+ $('downloadPhoto').download='Ali-'+(river?'Brook':roof?'Garden':'Home')+'-'+day+'-'+String(time).replace(':','')+'.jpg';
  $('photos').hidden=false;
  $('backPhoto').focus({preventScroll:true});
 };
@@ -185,7 +240,7 @@ $('photos').addEventListener('keydown',e=>{
 for(const t of ['keyup','keypress','pointerdown','pointerup','touchstart','touchmove','touchend','mousedown','mouseup','wheel'])$('photos').addEventListener(t,e=>e.stopPropagation());
 
 // Start the queue as the page is parsed, in parallel with the Godot script and worker.
-const groups={"index.wasm": {"type": "application/wasm", "size": 38034280, "parts": ["blocks/0dbadcb198a7d9d77210.bin", "blocks/db5fdbd9eb260bf89e07.bin", "blocks/dc944ffa3608ea8cf266.bin", "blocks/9ee5b9571b0f0292223a.bin", "blocks/2760ce1d0ee8cf216a4e.bin", "blocks/af9c4ff45d410620e78f.bin", "blocks/9740710f141324a65a0d.bin", "blocks/e534a1907c5cb33db55e.bin", "blocks/a88e710780e79af14398.bin"]}, "index.pck": {"type": "application/octet-stream", "size": 11146388, "parts": ["blocks/30d6ee9c8499d17b64c2.bin", "blocks/72774d8fa6822d8d683a.bin", "blocks/472104381acdc09618a3.bin", "blocks/d021059e11326e90cc8f.bin", "blocks/154c876e414c09995db1.bin", "blocks/e012e0b1f056dbd59aba.bin", "blocks/75daea64e598c60b409f.bin", "blocks/792d0d505056fbca8acf.bin", "blocks/22abadb1b1bd7f93bb27.bin", "blocks/fc4568c7c83c8d64e554.bin", "blocks/c4328b6bf37e81a3c84d.bin"]}},sizes={"blocks/0dbadcb198a7d9d77210.bin": 1048576, "blocks/db5fdbd9eb260bf89e07.bin": 1048576, "blocks/dc944ffa3608ea8cf266.bin": 1048576, "blocks/9ee5b9571b0f0292223a.bin": 1048576, "blocks/2760ce1d0ee8cf216a4e.bin": 1048576, "blocks/af9c4ff45d410620e78f.bin": 1048576, "blocks/9740710f141324a65a0d.bin": 1048576, "blocks/e534a1907c5cb33db55e.bin": 1048576, "blocks/a88e710780e79af14398.bin": 1044306, "blocks/30d6ee9c8499d17b64c2.bin": 1048576, "blocks/72774d8fa6822d8d683a.bin": 1048576, "blocks/472104381acdc09618a3.bin": 1048576, "blocks/d021059e11326e90cc8f.bin": 1048576, "blocks/154c876e414c09995db1.bin": 1048576, "blocks/e012e0b1f056dbd59aba.bin": 1048576, "blocks/75daea64e598c60b409f.bin": 1048576, "blocks/792d0d505056fbca8acf.bin": 1048576, "blocks/22abadb1b1bd7f93bb27.bin": 1048576, "blocks/fc4568c7c83c8d64e554.bin": 1048576, "blocks/c4328b6bf37e81a3c84d.bin": 497640},fetchFile=window.fetch.bind(window);
+const groups={"index.wasm": {"type": "application/wasm", "size": 38034280, "parts": ["blocks/0dbadcb198a7d9d77210.bin", "blocks/db5fdbd9eb260bf89e07.bin", "blocks/dc944ffa3608ea8cf266.bin", "blocks/9ee5b9571b0f0292223a.bin", "blocks/2760ce1d0ee8cf216a4e.bin", "blocks/af9c4ff45d410620e78f.bin", "blocks/9740710f141324a65a0d.bin", "blocks/e534a1907c5cb33db55e.bin", "blocks/a88e710780e79af14398.bin"]}, "index.pck": {"type": "application/octet-stream", "size": 15965196, "parts": ["blocks/913a4b1885c80632150f.bin", "blocks/3b8cdaeb97ee73daffbb.bin", "blocks/d0d8a67687d7bbd088d2.bin", "blocks/f7807081676efd5ec2e1.bin", "blocks/684510ea368c4726d9c0.bin", "blocks/6f28fc26dd2955ad84f4.bin", "blocks/b9d60f0230f918345d50.bin", "blocks/f5d32c77cb00664e4fc9.bin", "blocks/e2d3dee858b7097a45b4.bin", "blocks/2334957343601f0aec0f.bin", "blocks/a0cb1dbae6803980cad0.bin", "blocks/586d7ca782ecfc810ea4.bin", "blocks/6c3baca26d98acb158e9.bin", "blocks/9ba821efef3a7fb39d81.bin", "blocks/d920f9737ebb4c7bba97.bin", "blocks/82714862f5094eace4ad.bin"]}},sizes={"blocks/0dbadcb198a7d9d77210.bin": 1048576, "blocks/db5fdbd9eb260bf89e07.bin": 1048576, "blocks/dc944ffa3608ea8cf266.bin": 1048576, "blocks/9ee5b9571b0f0292223a.bin": 1048576, "blocks/2760ce1d0ee8cf216a4e.bin": 1048576, "blocks/af9c4ff45d410620e78f.bin": 1048576, "blocks/9740710f141324a65a0d.bin": 1048576, "blocks/e534a1907c5cb33db55e.bin": 1048576, "blocks/a88e710780e79af14398.bin": 1044306, "blocks/913a4b1885c80632150f.bin": 1048576, "blocks/3b8cdaeb97ee73daffbb.bin": 1048576, "blocks/d0d8a67687d7bbd088d2.bin": 1048576, "blocks/f7807081676efd5ec2e1.bin": 1048576, "blocks/684510ea368c4726d9c0.bin": 1048576, "blocks/6f28fc26dd2955ad84f4.bin": 1048576, "blocks/b9d60f0230f918345d50.bin": 1048576, "blocks/f5d32c77cb00664e4fc9.bin": 1048576, "blocks/e2d3dee858b7097a45b4.bin": 1048576, "blocks/2334957343601f0aec0f.bin": 1048576, "blocks/a0cb1dbae6803980cad0.bin": 1048576, "blocks/586d7ca782ecfc810ea4.bin": 1048576, "blocks/6c3baca26d98acb158e9.bin": 1048576, "blocks/9ba821efef3a7fb39d81.bin": 1048576, "blocks/d920f9737ebb4c7bba97.bin": 1048576, "blocks/82714862f5094eace4ad.bin": 47667},fetchFile=window.fetch.bind(window);
 const fullSize=Object.values(sizes).reduce((s,n)=>s+n,0);
 const pieces=(async()=>{try{return await caches.open('threadlight-parts-'+new URL('.',location.href).href)}catch{return null}})();
 const names=['index.wasm','index.pck'];
@@ -206,7 +261,7 @@ function progress(){
   const pct=Math.floor(100*n/fullSize);
   const status=(pct>=100?'正在打开小屋…':(waitlist.size?'正在重连　':'正在准备小屋　')+pct+'%');
   $('caption').textContent=$('mobileProgress').textContent=status;
-  $('progress').max=fullSize;$('progress').value=n;
+  for(const el of [$('progress'),$('vertical')]){el.max=fullSize;el.value=n}
  });
 }
 function fail(reason){
@@ -217,6 +272,7 @@ function fail(reason){
  $('tip').textContent=$('mobileProgress').textContent=reason;
  $('again').hidden=$('mobileRetry').hidden=false;
  $('again').textContent='重试';
+ $('progress').hidden=$('vertical').hidden=$('mobileTip').hidden=true;
  for(const el of document.querySelectorAll('.quick'))el.hidden=true;
 }
 async function valid(name,data){
@@ -315,7 +371,7 @@ window.fetch=async function(resource,init){
 if(typeof DecompressionStream!=='undefined'){progress();pump()}
 else fail('请更新 Safari 或 Chrome 后再打开。');
 
-const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 11146388, "index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
+const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 15965196, "index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
 config.serviceWorker='';
 async function launch(){
  if(failed)return;
@@ -330,7 +386,7 @@ async function launch(){
  started=true;
  window.AliWeb.booted=true;
  document.querySelectorAll('.quick').forEach(el=>el.hidden=true);
- $('mobileProgress').textContent='小屋已准备好，横过来就能玩。';
+ $('mobileProgress').textContent='小屋已准备好';$('vertical').hidden=true;$('mobileTip').hidden=true;
  $('start').hidden=true;canvas.focus();fit();
  performance.mark('ali-launched');
 }
