@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="ali-version" content="0.17.0"><meta charset="utf-8">
+<meta name="ali-version" content="0.17.1"><meta charset="utf-8">
 <script defer src="index.js"></script><title>阿栗和小橘 · 岁岁红妆</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0e3437">
@@ -134,7 +134,7 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
   <div class="logotype"><svg class="kitten" aria-hidden="true"><use href="#kitten"/></svg><h1 id="title">阿栗和小橘</h1></div>
   <p id="caption" role="status">正在准备小屋…</p>
   <progress id="progress" aria-label="下载进度"></progress>
-  <p id="tip">首次约 25 MB · 可先选去处</p>
+  <p id="tip">首次约 26 MB · 可先选去处</p>
   <div class="quick" role="group" aria-label="先去哪儿"><button type="button" aria-pressed="true" data-do="">小屋</button><button type="button" aria-pressed="false" data-do="greenhouse">屋顶暖房</button><button type="button" aria-pressed="false" data-do="brook">溪畔花园</button><button type="button" aria-pressed="false" data-do="festival">新年限定</button></div>
   <button hidden id="again" onclick="location.reload()">回到小屋</button>
  </div>
@@ -145,7 +145,7 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
   <div class="logotype"><svg class="kitten" aria-hidden="true"><use href="#kitten"/></svg><h1>阿栗和小橘</h1></div>
   <p id="mobileProgress" role="status">正在准备小屋…</p>
   <progress id="vertical" aria-label="下载进度"></progress>
-  <p id="mobileTip">首次约 25 MB · 可先选去处</p>
+  <p id="mobileTip">首次约 26 MB · 可先选去处</p>
   <div class="quick" role="group" aria-label="先去哪儿"><button type="button" aria-pressed="true" data-do="">小屋</button><button type="button" aria-pressed="false" data-do="greenhouse">屋顶暖房</button><button type="button" aria-pressed="false" data-do="brook">溪畔花园</button><button type="button" aria-pressed="false" data-do="festival">新年限定</button></div>
   <button id="mobileRetry" hidden onclick="location.reload()">重新连接</button>
   <p class="orientation"><span aria-hidden="true">↻</span> 横过屏幕就能玩</p>
@@ -204,7 +204,7 @@ window.AliWeb.paint=(text,size,bold)=>{
 function destination(value){
  AliWeb.requested=value;
  for(const other of document.querySelectorAll('[data-do]'))other.setAttribute('aria-pressed',String(other.dataset.do===value));
- const msg=value==='face'?'照照镜子，给阿栗捏脸':value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次约 25 MB · 可先选去处';
+ const msg=value==='face'?'照照镜子，给阿栗捏脸':value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次约 26 MB · 可先选去处';
  $('tip').textContent=$('mobileTip').textContent=msg;
 }
 for(const b of document.querySelectorAll('[data-do]'))b.onclick=()=>destination(b.dataset.do);
@@ -240,7 +240,7 @@ $('photos').addEventListener('keydown',e=>{
 for(const t of ['keyup','keypress','pointerdown','pointerup','touchstart','touchmove','touchend','mousedown','mouseup','wheel'])$('photos').addEventListener(t,e=>e.stopPropagation());
 
 // Start the queue as the page is parsed, in parallel with the Godot script and worker.
-const groups={"index.wasm": {"type": "application/wasm", "size": 38034280, "parts": ["blocks/0dbadcb198a7d9d77210.bin", "blocks/db5fdbd9eb260bf89e07.bin", "blocks/dc944ffa3608ea8cf266.bin", "blocks/9ee5b9571b0f0292223a.bin", "blocks/2760ce1d0ee8cf216a4e.bin", "blocks/af9c4ff45d410620e78f.bin", "blocks/9740710f141324a65a0d.bin", "blocks/e534a1907c5cb33db55e.bin", "blocks/a88e710780e79af14398.bin"]}, "index.pck": {"type": "application/octet-stream", "size": 15965196, "parts": ["blocks/913a4b1885c80632150f.bin", "blocks/3b8cdaeb97ee73daffbb.bin", "blocks/d0d8a67687d7bbd088d2.bin", "blocks/f7807081676efd5ec2e1.bin", "blocks/684510ea368c4726d9c0.bin", "blocks/6f28fc26dd2955ad84f4.bin", "blocks/b9d60f0230f918345d50.bin", "blocks/f5d32c77cb00664e4fc9.bin", "blocks/e2d3dee858b7097a45b4.bin", "blocks/2334957343601f0aec0f.bin", "blocks/a0cb1dbae6803980cad0.bin", "blocks/586d7ca782ecfc810ea4.bin", "blocks/6c3baca26d98acb158e9.bin", "blocks/9ba821efef3a7fb39d81.bin", "blocks/d920f9737ebb4c7bba97.bin", "blocks/82714862f5094eace4ad.bin"]}},sizes={"blocks/0dbadcb198a7d9d77210.bin": 1048576, "blocks/db5fdbd9eb260bf89e07.bin": 1048576, "blocks/dc944ffa3608ea8cf266.bin": 1048576, "blocks/9ee5b9571b0f0292223a.bin": 1048576, "blocks/2760ce1d0ee8cf216a4e.bin": 1048576, "blocks/af9c4ff45d410620e78f.bin": 1048576, "blocks/9740710f141324a65a0d.bin": 1048576, "blocks/e534a1907c5cb33db55e.bin": 1048576, "blocks/a88e710780e79af14398.bin": 1044306, "blocks/913a4b1885c80632150f.bin": 1048576, "blocks/3b8cdaeb97ee73daffbb.bin": 1048576, "blocks/d0d8a67687d7bbd088d2.bin": 1048576, "blocks/f7807081676efd5ec2e1.bin": 1048576, "blocks/684510ea368c4726d9c0.bin": 1048576, "blocks/6f28fc26dd2955ad84f4.bin": 1048576, "blocks/b9d60f0230f918345d50.bin": 1048576, "blocks/f5d32c77cb00664e4fc9.bin": 1048576, "blocks/e2d3dee858b7097a45b4.bin": 1048576, "blocks/2334957343601f0aec0f.bin": 1048576, "blocks/a0cb1dbae6803980cad0.bin": 1048576, "blocks/586d7ca782ecfc810ea4.bin": 1048576, "blocks/6c3baca26d98acb158e9.bin": 1048576, "blocks/9ba821efef3a7fb39d81.bin": 1048576, "blocks/d920f9737ebb4c7bba97.bin": 1048576, "blocks/82714862f5094eace4ad.bin": 47667},fetchFile=window.fetch.bind(window);
+const groups={"index.wasm": {"type": "application/wasm", "size": 38034280, "parts": ["blocks/0dbadcb198a7d9d77210.bin", "blocks/db5fdbd9eb260bf89e07.bin", "blocks/dc944ffa3608ea8cf266.bin", "blocks/9ee5b9571b0f0292223a.bin", "blocks/2760ce1d0ee8cf216a4e.bin", "blocks/af9c4ff45d410620e78f.bin", "blocks/9740710f141324a65a0d.bin", "blocks/e534a1907c5cb33db55e.bin", "blocks/a88e710780e79af14398.bin"]}, "index.pck": {"type": "application/octet-stream", "size": 16543760, "parts": ["blocks/cebb5ca0836a47721a19.bin", "blocks/b753f59bdb6432be92da.bin", "blocks/f9d919584757794e0860.bin", "blocks/93f7bb91c7f57a434de3.bin", "blocks/901ffd04b17cf0fbd327.bin", "blocks/24b9f9641931d9bd9887.bin", "blocks/05017066f885b20fa2c8.bin", "blocks/19f073d6f89d6ad0bf3b.bin", "blocks/8a223e9450fcc5d5acaa.bin", "blocks/6997faed3966a2f12ec2.bin", "blocks/40a315d6faa529db3bee.bin", "blocks/7a3caa3438040e5b0c22.bin", "blocks/aaa34fa6e7f9574b425a.bin", "blocks/532cd9e31ae1bb436d52.bin", "blocks/bb47ceacf3c3cfad76a9.bin", "blocks/bf3231d16a3d6b5726e9.bin"]}},sizes={"blocks/0dbadcb198a7d9d77210.bin": 1048576, "blocks/db5fdbd9eb260bf89e07.bin": 1048576, "blocks/dc944ffa3608ea8cf266.bin": 1048576, "blocks/9ee5b9571b0f0292223a.bin": 1048576, "blocks/2760ce1d0ee8cf216a4e.bin": 1048576, "blocks/af9c4ff45d410620e78f.bin": 1048576, "blocks/9740710f141324a65a0d.bin": 1048576, "blocks/e534a1907c5cb33db55e.bin": 1048576, "blocks/a88e710780e79af14398.bin": 1044306, "blocks/cebb5ca0836a47721a19.bin": 1048576, "blocks/b753f59bdb6432be92da.bin": 1048576, "blocks/f9d919584757794e0860.bin": 1048576, "blocks/93f7bb91c7f57a434de3.bin": 1048576, "blocks/901ffd04b17cf0fbd327.bin": 1048576, "blocks/24b9f9641931d9bd9887.bin": 1048576, "blocks/05017066f885b20fa2c8.bin": 1048576, "blocks/19f073d6f89d6ad0bf3b.bin": 1048576, "blocks/8a223e9450fcc5d5acaa.bin": 1048576, "blocks/6997faed3966a2f12ec2.bin": 1048576, "blocks/40a315d6faa529db3bee.bin": 1048576, "blocks/7a3caa3438040e5b0c22.bin": 1048576, "blocks/aaa34fa6e7f9574b425a.bin": 1048576, "blocks/532cd9e31ae1bb436d52.bin": 1048576, "blocks/bb47ceacf3c3cfad76a9.bin": 1048576, "blocks/bf3231d16a3d6b5726e9.bin": 619735},fetchFile=window.fetch.bind(window);
 const fullSize=Object.values(sizes).reduce((s,n)=>s+n,0);
 const pieces=(async()=>{try{return await caches.open('threadlight-parts-'+new URL('.',location.href).href)}catch{return null}})();
 const names=['index.wasm','index.pck'];
@@ -371,7 +371,7 @@ window.fetch=async function(resource,init){
 if(typeof DecompressionStream!=='undefined'){progress();pump()}
 else fail('请更新 Safari 或 Chrome 后再打开。');
 
-const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 15965196, "index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
+const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 16543760, "index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
 config.serviceWorker='';
 async function launch(){
  if(failed)return;
