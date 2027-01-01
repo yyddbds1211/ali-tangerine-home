@@ -1,0 +1,11 @@
+Ali's Home 2.0 | Material sources
+Surface details derived from these Poly Haven assets, released under CC0.
+https://polyhaven.com/license
+
+Oak Veneer 04    https://polyhaven.com/a/oak_veneer_04
+Rough Linen       https://polyhaven.com/a/rough_linen
+Beige Wall 001    https://polyhaven.com/a/beige_wall_001
+Fine Grained Wood https://polyhaven.com/a/fine_grained_wood
+
+Samples are rescaled, high-pass filtered, packed as four detail fields and
+used with original hand-authored pigments and lighting. No runtime requests.

@@ -1,8 +1,8 @@
 'use strict';
-const assets=["index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "index.js", "index.manifest.json"], prefix='threadlight-'+self.registration.scope+'-', bucket=prefix+'ali-cn-b6494b6a2a';
+const assets=["unfold.js", "brotli_dec_wasm.js", "brotli_dec_wasm_bg.wasm", "index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "ali-a764212aa1b676.js", "index.manifest.json"], prefix='threadlight-'+self.registration.scope+'-', bucket=prefix+'ali-cn-b08a1cf61d';
 const root=self.registration.scope;
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('install',e=>e.waitUntil(caches.open(bucket).then(c=>c.addAll(assets.map(s=>new Request(new URL(s,root),{cache:s==='index.html'?'reload':'default'}))))));
+self.addEventListener('install',e=>e.waitUntil(caches.open(bucket).then(c=>c.addAll(assets.map(s=>new Request(new URL(s,root),{cache:s==='index.html'||s.endsWith('manifest.json')?'reload':'default'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith(prefix)&&name!==bucket){
   try{
