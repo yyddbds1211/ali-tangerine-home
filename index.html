@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="ali-version" content="2.0.1"><meta charset="utf-8">
+<meta name="ali-version" content="2.0.2"><meta charset="utf-8">
 <script defer src="ali-a764212aa1b676.js"></script><title>阿栗的小屋 2.0 · 暖窗</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0e3437">
@@ -239,7 +239,7 @@ window.AliWeb.paint=(text,size,bold)=>{
 function destination(value){
  AliWeb.requested=value;
  for(const other of document.querySelectorAll('[data-do]'))other.setAttribute('aria-pressed',String(other.dataset.do===value));
- const msg=value==='zest'?'翻开柑橘手记，看看果盘里藏着什么':value==='face'?(AliWeb.sideView?'看阿栗的侧脸，轻点脸颊逗她笑':'照照镜子，给阿栗捏脸'):value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次约 17.0 MB · 可先选去处';
+ const msg=value==='zest'?'翻开柑橘手记，看看果盘里藏着什么':value==='face'?(AliWeb.sideView?'看阿栗的侧脸，轻点脸颊逗她笑':'看看阿栗，轻点脸颊逗她笑'):value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次约 17.0 MB · 可先选去处';
  $('tip').textContent=$('mobileTip').textContent=msg;
 }
 for(const b of document.querySelectorAll('[data-do]'))b.onclick=()=>destination(b.dataset.do);
@@ -321,7 +321,7 @@ function decodeEngine(){
 }
 
 // Start the queue as the page is parsed, in parallel with the Godot script and worker.
-const groups={"index.wasm": {"encoding": "br", "type": "application/wasm", "size": 27105067, "parts": ["blocks/b3130b12a20aba909312.bin", "blocks/9b9481064a37dbdb90dd.bin", "blocks/d7bfb132e038fde23c8e.bin", "blocks/1ba20fba8ae08a80716b.bin", "blocks/1d6697d8195823f63482.bin"]}, "index.pck": {"encoding": "gzip", "type": "application/octet-stream", "size": 12548128, "parts": ["blocks/4334dadd8d23669d0d70.bin", "blocks/161a824cf7d20aadd11d.bin", "blocks/e772cf1526c7e968abd2.bin", "blocks/e7510d1464a315881255.bin", "blocks/37ad5ea8ef06449515c1.bin", "blocks/1da440a514f5d65463b0.bin", "blocks/9186fd6ccded4cae8d72.bin", "blocks/5ececca2fcdb64c34891.bin", "blocks/4adbbae10b85fb200135.bin", "blocks/a80f46b0eabcc3ac80ee.bin", "blocks/547e9d8ae4260d54b747.bin", "blocks/65fcb003e76e3ff8884f.bin"]}},sizes={"blocks/b3130b12a20aba909312.bin": 1048576, "blocks/9b9481064a37dbdb90dd.bin": 1048576, "blocks/d7bfb132e038fde23c8e.bin": 1048576, "blocks/1ba20fba8ae08a80716b.bin": 1048576, "blocks/1d6697d8195823f63482.bin": 452204, "blocks/4334dadd8d23669d0d70.bin": 1048576, "blocks/161a824cf7d20aadd11d.bin": 1048576, "blocks/e772cf1526c7e968abd2.bin": 1048576, "blocks/e7510d1464a315881255.bin": 1048576, "blocks/37ad5ea8ef06449515c1.bin": 1048576, "blocks/1da440a514f5d65463b0.bin": 1048576, "blocks/9186fd6ccded4cae8d72.bin": 1048576, "blocks/5ececca2fcdb64c34891.bin": 1048576, "blocks/4adbbae10b85fb200135.bin": 1048576, "blocks/a80f46b0eabcc3ac80ee.bin": 1048576, "blocks/547e9d8ae4260d54b747.bin": 1048576, "blocks/65fcb003e76e3ff8884f.bin": 811078},fetchFile=window.fetch.bind(window);
+const groups={"index.wasm": {"encoding": "br", "type": "application/wasm", "size": 27105067, "parts": ["blocks/b3130b12a20aba909312.bin", "blocks/9b9481064a37dbdb90dd.bin", "blocks/d7bfb132e038fde23c8e.bin", "blocks/1ba20fba8ae08a80716b.bin", "blocks/1d6697d8195823f63482.bin"]}, "index.pck": {"encoding": "gzip", "type": "application/octet-stream", "size": 12551360, "parts": ["blocks/21eac4e1f8c7435b9a9c.bin", "blocks/161a824cf7d20aadd11d.bin", "blocks/e772cf1526c7e968abd2.bin", "blocks/e7510d1464a315881255.bin", "blocks/37ad5ea8ef06449515c1.bin", "blocks/1da440a514f5d65463b0.bin", "blocks/9186fd6ccded4cae8d72.bin", "blocks/5ececca2fcdb64c34891.bin", "blocks/4adbbae10b85fb200135.bin", "blocks/a80f46b0eabcc3ac80ee.bin", "blocks/6ede8c1a4e239068049a.bin", "blocks/9a08bb0a80d054d38c25.bin"]}},sizes={"blocks/b3130b12a20aba909312.bin": 1048576, "blocks/9b9481064a37dbdb90dd.bin": 1048576, "blocks/d7bfb132e038fde23c8e.bin": 1048576, "blocks/1ba20fba8ae08a80716b.bin": 1048576, "blocks/1d6697d8195823f63482.bin": 452204, "blocks/21eac4e1f8c7435b9a9c.bin": 1048576, "blocks/161a824cf7d20aadd11d.bin": 1048576, "blocks/e772cf1526c7e968abd2.bin": 1048576, "blocks/e7510d1464a315881255.bin": 1048576, "blocks/37ad5ea8ef06449515c1.bin": 1048576, "blocks/1da440a514f5d65463b0.bin": 1048576, "blocks/9186fd6ccded4cae8d72.bin": 1048576, "blocks/5ececca2fcdb64c34891.bin": 1048576, "blocks/4adbbae10b85fb200135.bin": 1048576, "blocks/a80f46b0eabcc3ac80ee.bin": 1048576, "blocks/6ede8c1a4e239068049a.bin": 1048576, "blocks/9a08bb0a80d054d38c25.bin": 813846},fetchFile=window.fetch.bind(window);
 const fullSize=Object.values(sizes).reduce((s,n)=>s+n,0);
 const pieces=(async()=>{try{return await caches.open('threadlight-parts-'+new URL('.',location.href).href)}catch{return null}})();
 const names=['index.wasm','index.pck'];
@@ -452,7 +452,7 @@ window.fetch=async function(resource,init){
 if(typeof DecompressionStream!=='undefined'){progress();pump()}
 else fail('请更新 Safari 或 Chrome 后再打开。');
 
-const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 12548128, "index.wasm": 27105067}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
+const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 12551360, "index.wasm": 27105067}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
 config.serviceWorker='';
 async function launch(){
  if(failed)return;
