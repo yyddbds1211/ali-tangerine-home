@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="ali-version" content="2.0.0"><meta charset="utf-8">
+<meta name="ali-version" content="2.0.1"><meta charset="utf-8">
 <script defer src="ali-a764212aa1b676.js"></script><title>阿栗的小屋 2.0 · 暖窗</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0e3437">
@@ -142,7 +142,7 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
   <div class="logotype"><svg class="kitten" aria-hidden="true"><use href="#kitten"/></svg><h1 id="title">阿栗的小屋</h1><span class="edition">2.0</span></div>
   <p id="caption" role="status">正在准备小屋…</p>
   <progress id="progress" aria-label="下载进度"></progress>
-  <p id="tip">首次约 16.4 MB · 可先选去处</p>
+  <p id="tip">首次约 17.0 MB · 可先选去处</p>
   <div class="quick" role="group" aria-label="先去哪儿"><button type="button" aria-pressed="true" data-do="">小屋</button><button type="button" aria-pressed="false" data-do="greenhouse">屋顶暖房</button><button type="button" aria-pressed="false" data-do="brook">溪畔花园</button><button type="button" aria-pressed="false" data-do="festival">新年限定</button></div>
   <div class="quality" role="group" aria-label="画面设置">
    <span>画质</span>
@@ -159,7 +159,7 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
   <div class="logotype"><svg class="kitten" aria-hidden="true"><use href="#kitten"/></svg><h1>阿栗的小屋</h1><span class="edition">2.0</span></div>
   <p id="mobileProgress" role="status">正在准备小屋…</p>
   <progress id="vertical" aria-label="下载进度"></progress>
-  <p id="mobileTip">首次约 16.4 MB · 可先选去处</p>
+  <p id="mobileTip">首次约 17.0 MB · 可先选去处</p>
   <div class="quick" role="group" aria-label="先去哪儿"><button type="button" aria-pressed="true" data-do="">小屋</button><button type="button" aria-pressed="false" data-do="greenhouse">屋顶暖房</button><button type="button" aria-pressed="false" data-do="brook">溪畔花园</button><button type="button" aria-pressed="false" data-do="festival">新年限定</button></div>
   <div class="quality" role="group" aria-label="画面设置">
    <span>画质</span>
@@ -239,12 +239,12 @@ window.AliWeb.paint=(text,size,bold)=>{
 function destination(value){
  AliWeb.requested=value;
  for(const other of document.querySelectorAll('[data-do]'))other.setAttribute('aria-pressed',String(other.dataset.do===value));
- const msg=value==='face'?(AliWeb.sideView?'看阿栗的侧脸，轻点脸颊逗她笑':'照照镜子，给阿栗捏脸'):value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次约 16.4 MB · 可先选去处';
+ const msg=value==='zest'?'翻开柑橘手记，看看果盘里藏着什么':value==='face'?(AliWeb.sideView?'看阿栗的侧脸，轻点脸颊逗她笑':'照照镜子，给阿栗捏脸'):value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次约 17.0 MB · 可先选去处';
  $('tip').textContent=$('mobileTip').textContent=msg;
 }
 for(const b of document.querySelectorAll('[data-do]'))b.onclick=()=>destination(b.dataset.do);
 const initialPlace = new URLSearchParams(location.search).get('to');
-if(['brook','greenhouse','festival','face'].includes(initialPlace))destination(initialPlace);
+if(['brook','greenhouse','festival','face','zest'].includes(initialPlace))destination(initialPlace);
 
 AliWeb.photoChoice='';
 AliWeb.printPhoto=(data,roof,day,time,river)=>{
@@ -321,7 +321,7 @@ function decodeEngine(){
 }
 
 // Start the queue as the page is parsed, in parallel with the Godot script and worker.
-const groups={"index.wasm": {"encoding": "br", "type": "application/wasm", "size": 27105067, "parts": ["blocks/b3130b12a20aba909312.bin", "blocks/9b9481064a37dbdb90dd.bin", "blocks/d7bfb132e038fde23c8e.bin", "blocks/1ba20fba8ae08a80716b.bin", "blocks/1d6697d8195823f63482.bin"]}, "index.pck": {"encoding": "gzip", "type": "application/octet-stream", "size": 11997072, "parts": ["blocks/8fdf9336ce3857f54214.bin", "blocks/69c7d5661804d3b38f79.bin", "blocks/34555d20505ac5b6a7ae.bin", "blocks/fc49805cc39ccad178ec.bin", "blocks/c689a0a79387735acdfd.bin", "blocks/e375880e1ad606ce4605.bin", "blocks/be8a44ffb0051e47f2a9.bin", "blocks/90bb34afd6800321a084.bin", "blocks/19bcdb2cf356769c788a.bin", "blocks/24e73e067c615c81fece.bin", "blocks/c019f6c5828a94c36a11.bin", "blocks/c810176348bb6793f8fd.bin"]}},sizes={"blocks/b3130b12a20aba909312.bin": 1048576, "blocks/9b9481064a37dbdb90dd.bin": 1048576, "blocks/d7bfb132e038fde23c8e.bin": 1048576, "blocks/1ba20fba8ae08a80716b.bin": 1048576, "blocks/1d6697d8195823f63482.bin": 452204, "blocks/8fdf9336ce3857f54214.bin": 1048576, "blocks/69c7d5661804d3b38f79.bin": 1048576, "blocks/34555d20505ac5b6a7ae.bin": 1048576, "blocks/fc49805cc39ccad178ec.bin": 1048576, "blocks/c689a0a79387735acdfd.bin": 1048576, "blocks/e375880e1ad606ce4605.bin": 1048576, "blocks/be8a44ffb0051e47f2a9.bin": 1048576, "blocks/90bb34afd6800321a084.bin": 1048576, "blocks/19bcdb2cf356769c788a.bin": 1048576, "blocks/24e73e067c615c81fece.bin": 1048576, "blocks/c019f6c5828a94c36a11.bin": 1048576, "blocks/c810176348bb6793f8fd.bin": 265715},fetchFile=window.fetch.bind(window);
+const groups={"index.wasm": {"encoding": "br", "type": "application/wasm", "size": 27105067, "parts": ["blocks/b3130b12a20aba909312.bin", "blocks/9b9481064a37dbdb90dd.bin", "blocks/d7bfb132e038fde23c8e.bin", "blocks/1ba20fba8ae08a80716b.bin", "blocks/1d6697d8195823f63482.bin"]}, "index.pck": {"encoding": "gzip", "type": "application/octet-stream", "size": 12548128, "parts": ["blocks/4334dadd8d23669d0d70.bin", "blocks/161a824cf7d20aadd11d.bin", "blocks/e772cf1526c7e968abd2.bin", "blocks/e7510d1464a315881255.bin", "blocks/37ad5ea8ef06449515c1.bin", "blocks/1da440a514f5d65463b0.bin", "blocks/9186fd6ccded4cae8d72.bin", "blocks/5ececca2fcdb64c34891.bin", "blocks/4adbbae10b85fb200135.bin", "blocks/a80f46b0eabcc3ac80ee.bin", "blocks/547e9d8ae4260d54b747.bin", "blocks/65fcb003e76e3ff8884f.bin"]}},sizes={"blocks/b3130b12a20aba909312.bin": 1048576, "blocks/9b9481064a37dbdb90dd.bin": 1048576, "blocks/d7bfb132e038fde23c8e.bin": 1048576, "blocks/1ba20fba8ae08a80716b.bin": 1048576, "blocks/1d6697d8195823f63482.bin": 452204, "blocks/4334dadd8d23669d0d70.bin": 1048576, "blocks/161a824cf7d20aadd11d.bin": 1048576, "blocks/e772cf1526c7e968abd2.bin": 1048576, "blocks/e7510d1464a315881255.bin": 1048576, "blocks/37ad5ea8ef06449515c1.bin": 1048576, "blocks/1da440a514f5d65463b0.bin": 1048576, "blocks/9186fd6ccded4cae8d72.bin": 1048576, "blocks/5ececca2fcdb64c34891.bin": 1048576, "blocks/4adbbae10b85fb200135.bin": 1048576, "blocks/a80f46b0eabcc3ac80ee.bin": 1048576, "blocks/547e9d8ae4260d54b747.bin": 1048576, "blocks/65fcb003e76e3ff8884f.bin": 811078},fetchFile=window.fetch.bind(window);
 const fullSize=Object.values(sizes).reduce((s,n)=>s+n,0);
 const pieces=(async()=>{try{return await caches.open('threadlight-parts-'+new URL('.',location.href).href)}catch{return null}})();
 const names=['index.wasm','index.pck'];
@@ -452,7 +452,7 @@ window.fetch=async function(resource,init){
 if(typeof DecompressionStream!=='undefined'){progress();pump()}
 else fail('请更新 Safari 或 Chrome 后再打开。');
 
-const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 11997072, "index.wasm": 27105067}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
+const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 12548128, "index.wasm": 27105067}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
 config.serviceWorker='';
 async function launch(){
  if(failed)return;
