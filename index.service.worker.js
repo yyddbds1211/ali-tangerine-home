@@ -1,5 +1,5 @@
 'use strict';
-const assets=["unfold.js", "brotli_dec_wasm.js", "brotli_dec_wasm_bg.wasm", "index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "ali-a764212aa1b676.js", "index.manifest.json"], prefix='threadlight-'+self.registration.scope+'-', bucket=prefix+'ali-cn-699d9ee884';
+const assets=["unfold.js", "brotli_dec_wasm.js", "brotli_dec_wasm_bg.wasm", "index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.icon.png", "ali-5b2e01f2a2d41f.js", "index.manifest.json"], prefix='threadlight-'+self.registration.scope+'-', bucket=prefix+'ali-cn-1f8aef452e';
 const root=self.registration.scope;
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('install',e=>e.waitUntil(caches.open(bucket).then(c=>c.addAll(assets.map(s=>new Request(new URL(s,root),{cache:s==='index.html'||s.endsWith('manifest.json')?'reload':'default'}))))));

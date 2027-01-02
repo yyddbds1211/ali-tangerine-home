@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="ali-version" content="2.0.2"><meta charset="utf-8">
-<script defer src="ali-a764212aa1b676.js"></script><title>阿栗的小屋 2.0 · 暖窗</title>
+<meta name="ali-version" content="2.0.3"><meta charset="utf-8">
+<script defer src="ali-5b2e01f2a2d41f.js"></script><title>阿栗的小屋 2.0 · 暖窗</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0e3437">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -69,6 +69,10 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
 @media(max-height:356px){.arrival{padding:8px 13px 11px;gap:5px}.logotype .kitten{width:41px;height:41px}.arrival .quick button{min-height:39px}.arrival .quality button{min-height:33px}}
 @media(max-height:245px){.arrival{gap:3px}.arrival #tip{display:none}.arrival .quality button{min-height:29px}.logotype .kitten{height:34px}}
 
+#parcelStatus{position:fixed;z-index:7;left:50%;top:calc(env(safe-area-inset-top,0px) + 14%);transform:translateX(-50%);padding:.6em 1em;border-radius:2em;border:1px solid #f9dc9b99;background:#183e39ed;color:#fff4d1;font-weight:600;font-size:clamp(12px,1.45vw,16px);white-space:nowrap}
+#parcelStatus:disabled{pointer-events:none}
+#parcelStatus[hidden]{display:none}
+
 #photos{position:fixed;inset:0;background:linear-gradient(145deg,#07212beb,#134348f5);z-index:6;display:flex;align-items:center;justify-content:center;gap:clamp(17px,4vw,70px);padding:14px max(18px,env(safe-area-inset-right)) 14px max(18px,env(safe-area-inset-left));overflow:auto}
 #photos figure{margin:0;padding:clamp(7px,1.2vw,17px);background:#fff4da;color:#1d4546;border-radius:5px;box-shadow:0 13px 30px #02110f83;max-width:64vw;max-height:90vh;transform:rotate(-1.1deg)}
 #memory{display:block;width:100%;max-height:calc(86vh - 56px);object-fit:contain;border-radius:2px;-webkit-touch-callout:default}
@@ -99,7 +103,7 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
   <button id="backPhoto" type="button">回到游戏</button>
  </aside>
 </div>
-
+<button id="parcelStatus" aria-live="polite" hidden></button>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <symbol id="kitten" viewBox="0 0 80 80">
@@ -142,7 +146,7 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
   <div class="logotype"><svg class="kitten" aria-hidden="true"><use href="#kitten"/></svg><h1 id="title">阿栗的小屋</h1><span class="edition">2.0</span></div>
   <p id="caption" role="status">正在准备小屋…</p>
   <progress id="progress" aria-label="下载进度"></progress>
-  <p id="tip">首次约 17.0 MB · 可先选去处</p>
+  <p id="tip">首次进屋约 13.9 MB · 可先选去处</p>
   <div class="quick" role="group" aria-label="先去哪儿"><button type="button" aria-pressed="true" data-do="">小屋</button><button type="button" aria-pressed="false" data-do="greenhouse">屋顶暖房</button><button type="button" aria-pressed="false" data-do="brook">溪畔花园</button><button type="button" aria-pressed="false" data-do="festival">新年限定</button></div>
   <div class="quality" role="group" aria-label="画面设置">
    <span>画质</span>
@@ -159,7 +163,7 @@ progress::-webkit-progress-bar{background:#416b66}progress::-webkit-progress-val
   <div class="logotype"><svg class="kitten" aria-hidden="true"><use href="#kitten"/></svg><h1>阿栗的小屋</h1><span class="edition">2.0</span></div>
   <p id="mobileProgress" role="status">正在准备小屋…</p>
   <progress id="vertical" aria-label="下载进度"></progress>
-  <p id="mobileTip">首次约 17.0 MB · 可先选去处</p>
+  <p id="mobileTip">首次进屋约 13.9 MB · 可先选去处</p>
   <div class="quick" role="group" aria-label="先去哪儿"><button type="button" aria-pressed="true" data-do="">小屋</button><button type="button" aria-pressed="false" data-do="greenhouse">屋顶暖房</button><button type="button" aria-pressed="false" data-do="brook">溪畔花园</button><button type="button" aria-pressed="false" data-do="festival">新年限定</button></div>
   <div class="quality" role="group" aria-label="画面设置">
    <span>画质</span>
@@ -239,7 +243,7 @@ window.AliWeb.paint=(text,size,bold)=>{
 function destination(value){
  AliWeb.requested=value;
  for(const other of document.querySelectorAll('[data-do]'))other.setAttribute('aria-pressed',String(other.dataset.do===value));
- const msg=value==='zest'?'翻开柑橘手记，看看果盘里藏着什么':value==='face'?(AliWeb.sideView?'看阿栗的侧脸，轻点脸颊逗她笑':'看看阿栗，轻点脸颊逗她笑'):value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次约 17.0 MB · 可先选去处';
+ const msg=value==='zest'?'翻开柑橘手记，看看果盘里藏着什么':value==='face'?(AliWeb.sideView?'看阿栗的侧脸，轻点脸颊逗她笑':'看看阿栗，轻点脸颊逗她笑'):value==='festival'?'去衣柜试穿新年限定':value==='brook'?'穿好鞋就出发去花园':value==='greenhouse'?'准备好就去屋顶暖房':'首次进屋约 13.9 MB · 可先选去处';
  $('tip').textContent=$('mobileTip').textContent=msg;
 }
 for(const b of document.querySelectorAll('[data-do]'))b.onclick=()=>destination(b.dataset.do);
@@ -320,27 +324,33 @@ function decodeEngine(){
  });
 }
 
-// Start the queue as the page is parsed, in parallel with the Godot script and worker.
-const groups={"index.wasm": {"encoding": "br", "type": "application/wasm", "size": 27105067, "parts": ["blocks/b3130b12a20aba909312.bin", "blocks/9b9481064a37dbdb90dd.bin", "blocks/d7bfb132e038fde23c8e.bin", "blocks/1ba20fba8ae08a80716b.bin", "blocks/1d6697d8195823f63482.bin"]}, "index.pck": {"encoding": "gzip", "type": "application/octet-stream", "size": 12551360, "parts": ["blocks/21eac4e1f8c7435b9a9c.bin", "blocks/161a824cf7d20aadd11d.bin", "blocks/e772cf1526c7e968abd2.bin", "blocks/e7510d1464a315881255.bin", "blocks/37ad5ea8ef06449515c1.bin", "blocks/1da440a514f5d65463b0.bin", "blocks/9186fd6ccded4cae8d72.bin", "blocks/5ececca2fcdb64c34891.bin", "blocks/4adbbae10b85fb200135.bin", "blocks/a80f46b0eabcc3ac80ee.bin", "blocks/6ede8c1a4e239068049a.bin", "blocks/9a08bb0a80d054d38c25.bin"]}},sizes={"blocks/b3130b12a20aba909312.bin": 1048576, "blocks/9b9481064a37dbdb90dd.bin": 1048576, "blocks/d7bfb132e038fde23c8e.bin": 1048576, "blocks/1ba20fba8ae08a80716b.bin": 1048576, "blocks/1d6697d8195823f63482.bin": 452204, "blocks/21eac4e1f8c7435b9a9c.bin": 1048576, "blocks/161a824cf7d20aadd11d.bin": 1048576, "blocks/e772cf1526c7e968abd2.bin": 1048576, "blocks/e7510d1464a315881255.bin": 1048576, "blocks/37ad5ea8ef06449515c1.bin": 1048576, "blocks/1da440a514f5d65463b0.bin": 1048576, "blocks/9186fd6ccded4cae8d72.bin": 1048576, "blocks/5ececca2fcdb64c34891.bin": 1048576, "blocks/4adbbae10b85fb200135.bin": 1048576, "blocks/a80f46b0eabcc3ac80ee.bin": 1048576, "blocks/6ede8c1a4e239068049a.bin": 1048576, "blocks/9a08bb0a80d054d38c25.bin": 813846},fetchFile=window.fetch.bind(window);
-const fullSize=Object.values(sizes).reduce((s,n)=>s+n,0);
-const pieces=(async()=>{try{return await caches.open('threadlight-parts-'+new URL('.',location.href).href)}catch{return null}})();
-const names=['index.wasm','index.pck'];
-let failed=false,started=false,fetched=0,active=0,turn=0;
-const pending=new Map(), inflight=new Set();
-const systems=names.map(k=>({items:groups[k].parts,put:0,take:0}));
-const pause=t=>new Promise(done=>setTimeout(done,t));
-const waitlist=new Map(),meter=new Map();
-let paintFrame=0;
+// Engine + apartment are the only essentials. Each destination is a separate
+// Godot pack. All paths are relative to the existing Pages installation.
+const groups={"index.wasm": {"parts": ["blocks/b3130b12a20aba909312.bin", "blocks/9b9481064a37dbdb90dd.bin", "blocks/d7bfb132e038fde23c8e.bin", "blocks/1ba20fba8ae08a80716b.bin", "blocks/1d6697d8195823f63482.bin"], "size": 27105067, "type": "application/wasm", "encoding": "br"}, "index.pck": {"parts": ["blocks/0e1062398b1a42922847.bin", "blocks/3b9187a89898972f0e2f.bin", "blocks/0928efd7d76fe60ea903.bin", "blocks/e45735b26eea8036d2a3.bin", "blocks/c899ebfb0ca2d5d54763.bin", "blocks/a82a31bc8ad127a95761.bin", "blocks/39e26fe2e6c8d1529a7d.bin", "blocks/472c9f3acdff6732e82e.bin", "blocks/9c087f3d0cfbd7bca1b5.bin", "blocks/b9a5aa338305e3288440.bin"], "size": 9430688, "header": 112, "payload": 8, "sha": "96a93458e18b615fb88e4c11748f3c7f"}, "loft.pck": {"parts": ["blocks/46b42537fea0ea3cb9af.bin"], "size": 452096, "header": 112, "payload": 1, "sha": "a7b66721b40b0c25e548c40d2f5b3d02", "index": "H4sIAAAAAAAA/3N3CXBmZmBgYAFiViBmBGImIC5ggIAJT9kYqAlA5rsAsV56fkp+iX5mbkF+UUlqir57TmJxcUZ+aXGqXnpOkq65ZUpyioFhoomhkaGJaZKZoUWqhaFFiplBsoVlkoV5kl5xch7cTBmoG/3PPIvqfbiSq0n09dk1vA/DQGIAwd9R3+AAAAA="}, "brook.pck": {"parts": ["blocks/2bdfd5701e2f3eee0e6d.bin"], "size": 1000104, "header": 112, "payload": 1, "sha": "466253916b0e1e9449d88a0560f51853", "index": "H4sIAAAAAAAA/3N3CXBmZmBgYAFiViBmBGImIC5ggIALjvwM1AQgs12AWC89PyW/RD8ztyC/qCQ1Rd8pMTs1I7+0OFUvPSdJ1zzNKMnA0NIg2cjEMNEoydQiLc0oxSDJLNncMMnQLMVArzg5D2GmTzkzmG5JffbsT7hYZ8GU7uObVgVOA4k5YLOrKD8/G2yPkWFikkWihVlaoomJuYGloamFuUlqooWFpYm5aZK5gRHEngCo+XynuMH0J8fk3Uy6EgUWT/bO5TJ7bQ8SAwBQ9uOBSAEAAA=="}, "mandarin.pck": {"parts": ["blocks/dacf5361cb17b430e3a0.bin"], "size": 456972, "header": 112, "payload": 1, "sha": "62339497d415e94eb0bfbb97b090889a", "index": "H4sIAAAAAAAA/3N3CXBmZmBgYAFiViBmBGImIC5ggIAFP9gYqAlA5jsAsV56fkp+iX5mbkF+UUlqin5UanGJXnpOkm6qRYphWqpZooG5ZVqykZGhiaGFZYq5mYGRRYppWoqRhV5xch6SeepQ92Xd7owI8Xv0ueyZ28uvOqs2gMQA8OWC7NwAAAA="}, "radio.pck": {"parts": ["blocks/718644b620b559f40de0.bin", "blocks/e4101d6533f5dd7c8896.bin"], "size": 1267412, "header": 112, "payload": 2, "sha": "ef69706095504c1e382ebcdc586184bd", "index": "H4sIAAAAAAAA/3N3CXBmZmBgYAFiViBmBGImIC5ggIAJocIM1AQgu1yAWC89PyW/RD8ztyC/qCQ1Rb84I788tahYrzyxTDctydzYLMUyOcXIyMzU0MIw0SgxzdA0zcI4JSXFxCDZUK84MbcgJxVuZn8CE5gO0bTZ1X16vp979N53V1rubweJOWCzq7QoDWyRhYGBsRHQeCMDM+O0RFOD1ESTZMNU4zSDJDODpDRjE6hFE6Dmw+yZNenpz58MZ1ivZgRwlpn/tWTA4afyzLyU/HK93AJj3SSLFCNLSxMLE3NzEzNLy9TElGRD4xQLk7REQwtjQwMTkKLikiIGBoWDLGA7fk/mA9M7Xrn18BxVN07v3b/rrZbJPJAYAGrjBWC0AQAA"}},sizes={"blocks/b3130b12a20aba909312.bin": 1048576, "blocks/9b9481064a37dbdb90dd.bin": 1048576, "blocks/d7bfb132e038fde23c8e.bin": 1048576, "blocks/1ba20fba8ae08a80716b.bin": 1048576, "blocks/1d6697d8195823f63482.bin": 452204, "blocks/0e1062398b1a42922847.bin": 1048576, "blocks/3b9187a89898972f0e2f.bin": 1048576, "blocks/0928efd7d76fe60ea903.bin": 1048576, "blocks/e45735b26eea8036d2a3.bin": 1048576, "blocks/c899ebfb0ca2d5d54763.bin": 1048576, "blocks/a82a31bc8ad127a95761.bin": 1048576, "blocks/39e26fe2e6c8d1529a7d.bin": 1048576, "blocks/472c9f3acdff6732e82e.bin": 790064, "blocks/9c087f3d0cfbd7bca1b5.bin": 1048576, "blocks/b9a5aa338305e3288440.bin": 117591, "blocks/46b42537fea0ea3cb9af.bin": 451872, "blocks/2bdfd5701e2f3eee0e6d.bin": 999776, "blocks/dacf5361cb17b430e3a0.bin": 456752, "blocks/718644b620b559f40de0.bin": 1048576, "blocks/e4101d6533f5dd7c8896.bin": 218400},previous={"parts":["blocks/21eac4e1f8c7435b9a9c.bin","blocks/161a824cf7d20aadd11d.bin","blocks/e772cf1526c7e968abd2.bin","blocks/e7510d1464a315881255.bin","blocks/37ad5ea8ef06449515c1.bin","blocks/1da440a514f5d65463b0.bin","blocks/9186fd6ccded4cae8d72.bin","blocks/5ececca2fcdb64c34891.bin","blocks/4adbbae10b85fb200135.bin","blocks/a80f46b0eabcc3ac80ee.bin","blocks/6ede8c1a4e239068049a.bin","blocks/9a08bb0a80d054d38c25.bin"],"size":12551360,"slices":{"blocks/0e1062398b1a42922847.bin":[227440,394400,8600160,28400,8820288,14688,8901664,19712,1458432,178240,8600160,28400,8901664,19712,1685504,365024],"blocks/3b9187a89898972f0e2f.bin":[2050528,900304,2951008,148272],"blocks/0928efd7d76fe60ea903.bin":[3099280,231616,3331104,419664,4202992,62928,4266096,252480,4518752,81888],"blocks/e45735b26eea8036d2a3.bin":[4600640,611184,5212000,126832,5339008,2944,5342160,142784,5485120,108496,5593792,56336],"blocks/c899ebfb0ca2d5d54763.bin":[5650128,1048576],"blocks/a82a31bc8ad127a95761.bin":[6698704,1048576],"blocks/39e26fe2e6c8d1529a7d.bin":[7747280,817728,8565184,8352,8573808,26080,8600160,28400,8628832,28864,8657984,25552,8683824,59552,8743648,16224,8760144,37824],"blocks/472c9f3acdff6732e82e.bin":[8797968,22048,8820288,14688,8835248,29152,8864672,28688,8893632,7744,8901664,19712,8921648,51152,8974160,86640,9060976,192624,9253776,69488,9780400,155792,9936352,8960,9945472,2160,9947792,6224,9954176,24624,9978960,11808,9990928,8192,9999280,6352,10005792,23856,10185760,9312,10195232,3264,10198656,4656,10359424,2928],"blocks/46b42537fea0ea3cb9af.bin":[3750944,451872],"blocks/2bdfd5701e2f3eee0e6d.bin":[112,227152,685632,772624],"blocks/dacf5361cb17b430e3a0.bin":[9323472,456752],"blocks/718644b620b559f40de0.bin":[10029808,155792,10203472,155792,10362512,736992],"blocks/e4101d6533f5dd7c8896.bin":[11099504,218400]}};
+const fetchFile=window.fetch.bind(window),baseURL=new URL('.',location.href).href;
+const required=new Set([...groups['index.wasm'].parts,...groups['index.pck'].parts]);
+const fullSize=[...required].reduce((s,k)=>s+sizes[k],0);
+const pieces=(async()=>{try{return await caches.open('threadlight-parts-'+baseURL)}catch{return null}})();
+let failed=false,started=false,fetched=0,paintFrame=0,networkCount=0;
+const inflight=new Set(),meter=new Map(),waitlist=new Set();
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const pendingWrites=new Set();
+const files=['loft.pck','brook.pck','mandarin.pck','radio.pck'];
+const labels=['屋顶暖房','溪畔花园','柑橘手记','音响'];
+const placeBit=()=>({greenhouse:1,brook:2,zest:4})[AliWeb.requested]||0;
+AliWeb.packMask=0;AliWeb.mounted=0;AliWeb.resumeMask=0;AliWeb.priority=0;
+AliWeb.partsState='loading';
 function progress(){
  if(failed||paintFrame||started)return;
  paintFrame=requestAnimationFrame(()=>{
   paintFrame=0;
   if(failed||started)return;
   let n=fetched;
-  for(const amount of meter.values())n+=amount;
+  for(const [key,num] of meter)if(required.has(key))n+=num;
   n=Math.min(n,fullSize);
   const pct=Math.floor(100*n/fullSize);
-  const status=(pct>=100?'正在打开小屋…':(waitlist.size?'正在重连　':'正在准备小屋　')+pct+'%');
+  const status=AliWeb.resumeMask?'正在回到上次离开的地方…':pct>=100?'正在打开小屋…':
+    (waitlist.size?'正在重连　':'正在准备小屋　')+pct+'%';
   $('caption').textContent=$('mobileProgress').textContent=status;
   for(const el of [$('progress'),$('vertical')]){el.max=fullSize;el.value=n}
  });
@@ -356,28 +366,28 @@ function fail(reason){
  $('progress').hidden=$('vertical').hidden=$('mobileTip').hidden=true;
  for(const el of document.querySelectorAll('.quick'))el.hidden=true;
 }
+async function signature(data,n){
+ const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+ return Array.from(digest.slice(0,n),b=>b.toString(16).padStart(2,'0')).join('');
+}
 async function valid(name,data){
  if(data.byteLength!==sizes[name])return false;
  if(!window.crypto?.subtle)return true;
- const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
- const sig=Array.from(digest.slice(0,10),b=>b.toString(16).padStart(2,'0')).join('');
- return name==='blocks/'+sig+'.bin';
+ return name==='blocks/'+await signature(data,10)+'.bin';
 }
 async function network(name,retry){
  const ctrl=new AbortController();
  inflight.add(ctrl);
  let watch;
- function arm(){clearTimeout(watch);watch=setTimeout(()=>ctrl.abort(),18000)}
+ function arm(){clearTimeout(watch);watch=setTimeout(()=>ctrl.abort(),retry?15500:10500)}
  try{
   arm();
-  const resp=await fetchFile(name,{signal:ctrl.signal,cache:retry?'reload':'default'});
+  const resp=await fetchFile(name,{signal:ctrl.signal,cache:retry?'reload':'default',priority:required.has(name)?'high':'low'});
   if(!resp.ok)throw Error('HTTP '+resp.status);
   let data;
   if(!resp.body){data=new Uint8Array(await resp.arrayBuffer())}
   else{
-   const rd=resp.body.getReader();
-   data=new Uint8Array(sizes[name]);
-   let n=0;
+   const rd=resp.body.getReader();data=new Uint8Array(sizes[name]);let n=0;
    for(;;){
     const {value,done}=await rd.read();
     if(done)break;
@@ -386,90 +396,436 @@ async function network(name,retry){
    if(n!==data.length)throw Error('short response');
   }
   if(!await valid(name,data))throw Error('invalid file');
-  return data;
+  networkCount++;return data;
  }finally{clearTimeout(watch);inflight.delete(ctrl)}
 }
-async function part(name){
- const c=await pieces;
- if(c)try{
+function keep(c,name,data){
+ // Cache API takes a snapshot before any transferable buffer is detached.
+ // Never serialize downloading the next block behind a flash write.
+ if(!c)return;
+ try{
+  const write=c.put(name,new Response(data,{headers:{'Content-Type':'application/octet-stream'}})).catch(()=>{});
+  pendingWrites.add(write);
+  write.finally(()=>pendingWrites.delete(write));
+ }catch{}
+}
+async function uncompress(chunks,size){
+ const src=new ReadableStream({start(out){for(const bytes of chunks)out.enqueue(bytes);out.close()}});
+ const rd=src.pipeThrough(new DecompressionStream('gzip')).getReader();
+ const result=new Uint8Array(size);let ptr=0;
+ for(;;){
+  const {done,value}=await rd.read();
+  if(done)break;
+  result.set(value,ptr);ptr+=value.byteLength;
+ }
+ if(ptr!==size)throw Error('pack length');
+ return result;
+}
+// Upgrade a complete 2.0.2 cache locally. Only matching media bytes can
+// be reused. Truncated caches and unsupported contexts take the normal path.
+let migration=null;
+async function migrateOld(c){
+ if(!window.crypto?.subtle||!previous.parts.length)return null;
+ try{
+  const last=await c.match(previous.parts.at(-1));
+  if(!last)return null;
+  const chunks=await Promise.all(previous.parts.map(async(k,i)=>{
+   const hit=i===previous.parts.length-1?last:await c.match(k);
+   if(!hit)throw Error('partial upgrade');
+   return new Uint8Array(await hit.arrayBuffer());
+  }));
+  const source=await uncompress(chunks,previous.size);
+  performance.mark('ali-upgrade');
+  return source;
+ }catch{return null}
+}
+async function readLocal(c,name){
+ if(!c)return null;
+ try{
   const saved=await c.match(name);
   if(saved){
    const data=new Uint8Array(await saved.arrayBuffer());
    if(await valid(name,data))return data;
    await c.delete(name);
   }
+  const slices=previous.slices[name];
+  if(slices){
+   if(!migration)migration=migrateOld(c);
+   const old=await migration;
+   if(old){
+    const data=new Uint8Array(sizes[name]);
+    let ptr=0;
+    for(let i=0;i<slices.length;i+=2){
+     const start=slices[i],length=slices[i+1];
+     data.set(old.subarray(start,start+length),ptr);ptr+=length;
+    }
+    if(ptr===data.length&&await valid(name,data)){keep(c,name,data);return data}
+   }
+  }
  }catch{}
- for(let i=0;!failed&&i<5;i++){
+ return null;
+}
+async function part(name,extra=false){
+ const c=await pieces;
+ const local=await readLocal(c,name);
+ if(local)return local;
+ const limit=extra?3:5;
+ for(let i=0;!failed&&i<limit;i++){
   try{
    const data=await network(name,i);
-   waitlist.delete(name);
-   if(c)try{await c.put(name,new Response(data,{headers:{'Content-Type':'application/octet-stream'}}))}catch{}
+   waitlist.delete(name);keep(c,name,data);
    return data;
   }catch(e){
-   meter.delete(name);waitlist.set(name,true);progress();
-   if(i!==4&&!failed)await pause(520*2**i);
+   meter.delete(name);
+   if(!extra){waitlist.add(name);progress()}
+   if(extra&&navigator.onLine===false)break;
+   if(i+1<limit&&!failed)await pause(340*2**i+Math.random()*100);
   }
  }
  throw Error('connection');
 }
-// Keep both streams moving when a request is slow. A stream holds at most six pieces.
+// Start these requests before DOMContentLoaded. Prioritize the beginning
+// of the engine stream to overlap compilation with the apartment download.
+const wasm=groups['index.wasm'],home=groups['index.pck'];
+let slots=0;
+const queue=[],work=new Map();
 function pump(){
- while(active<6&&!failed){
-  let pick=-1;
-  for(let j=0;j<2;j++){
-   const i=(turn+j)%2,s=systems[i];
-   if(s.put<s.items.length&&s.put-s.take<6){pick=i;break}
-  }
-  if(pick<0)return;
-  turn=1-pick;
-  const s=systems[pick],name=s.items[s.put++];active++;
-  const task=part(name).then(data=>{
-   meter.delete(name);fetched+=data.length;progress();
-   return data;
-  },()=>{fail('请检查网络后重试，已缓存的部分会保留。');return null})
-  .finally(()=>{active--;pump()});
-  pending.set(name,task);
+ while(slots<6&&queue.length&&!failed){
+  const {name,done}=queue.shift();slots++;
+  part(name).then(data=>{
+   meter.delete(name);fetched+=data.byteLength;progress();done(data)
+  },()=>{fail('请检查网络后重试，已准备好的部分会保留。');done(null)})
+  .finally(()=>{slots--;pump()});
  }
 }
+function schedule(name){
+ if(!work.has(name))work.set(name,new Promise(done=>queue.push({name,done})));
+}
+async function take(name){
+ const data=await work.get(name);
+ work.delete(name);
+ if(!data||failed)throw Error('essential file');
+ return data;
+}
+async function assemble(group,read){
+ const data=new Uint8Array(group.size);
+ let at=group.header;
+ const writes=[],metadata=[];
+ for(let i=0;i<group.parts.length;i++){
+  const key=group.parts[i],start=at;
+  if(i<group.payload){
+   at+=sizes[key];
+   writes.push(read(key).then(bytes=>{data.set(bytes,start);meter.delete(key)}));
+  }else metadata.push(read(key));
+ }
+ if(group.index)metadata.push(Uint8Array.from(atob(group.index),c=>c.charCodeAt(0)));
+ const footer=Promise.all(metadata).then(chunks=>uncompress(chunks,group.size-at+group.header));
+ const [index]=await Promise.all([footer,...writes]);
+ data.set(index.subarray(0,group.header));
+ data.set(index.subarray(group.header),at);
+ if(window.crypto?.subtle&&group.sha!==await signature(data,16))throw Error('bad pack');
+ return data;
+}
+let homeReady;
 window.fetch=async function(resource,init){
- const url=new URL(resource instanceof Request?resource.url:resource,location.href),base=new URL('.',location.href).href;
- const key=url.href.startsWith(base)?url.href.slice(base.length):'';
- if(!Object.hasOwn(groups,key))return fetchFile(resource,init);
- const group=groups[key],s=systems[names.indexOf(key)];
+ const path=new URL(resource instanceof Request?resource.url:resource,location.href).href;
+ if(path!==baseURL+'index.wasm')return fetchFile(resource,init);
+ let index=0;
  const stream=new ReadableStream({
   async pull(ctrl){
-   if(s.take>=s.items.length){ctrl.close();return}
-   const name=s.items[s.take];
-   // A consumer can catch up while all slots are still serving the other stream.
-   while(!pending.has(name)&&!failed)await pause(16);
-   const data=await pending.get(name);
-   if(!data||failed){ctrl.error(Error('download interrupted'));return}
-   pending.delete(name);s.take++;pump();ctrl.enqueue(data);
+   if(index===wasm.parts.length){ctrl.close();return}
+   ctrl.enqueue(await take(wasm.parts[index++]));
   }
- }).pipeThrough(group.encoding==='br'?decodeEngine():new DecompressionStream('gzip'));
- return new Response(stream,{headers:{'Content-Type':group.type,'Content-Length':String(group.size)}});
+ }).pipeThrough(decodeEngine());
+ return new Response(stream,{headers:{'Content-Type':'application/wasm','Content-Length':String(wasm.size)}});
 };
-if(typeof DecompressionStream!=='undefined'){progress();pump()}
-else fail('请更新 Safari 或 Chrome 后再打开。');
+if(typeof DecompressionStream!=='undefined'){
+ wasm.parts.slice(0,3).forEach(schedule);
+ home.parts.slice(0,2).forEach(schedule);
+ wasm.parts.slice(3).forEach(schedule);
+ home.parts.slice(2).forEach(schedule);
+ progress();pump();
+ homeReady=assemble(home,take).then(data=>{performance.mark('ali-apartment');return data})
+  .catch(()=>{fail('小屋资源未能读完，请重试。');return null});
+}else fail('请更新 Safari 或 Chrome 后再打开。');
 
-const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 12551360, "index.wasm": 27105067}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
+const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 9430688, "index.wasm": 27105067}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "serviceWorker": "index.service.worker.js"};
 config.serviceWorker='';
+// Run the Web engine on browser refresh ticks. Emscripten must not sleep
+// in the same JS thread that is handling touch, sound and the cache.
+(()=>{
+ const web=window.AliWeb;
+ web.paced=true;
+ web.direct=new URLSearchParams(location.search).get('display')!=='buffered';
+ web.still=false;
+ web.parked=false;
+ web.economy=!!((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=3));
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ let next=0,nowCap=0,quiet=0,settled=false,stamp=0,frames=0,work=0,misses=0,probe=0;
+ let steady=web.economy;
+ let immediate=false,fastUntil=0;
+ function wake(ev){
+  immediate=true;
+  if(ev.type!=='visibilitychange')fastUntil=performance.now()+440;
+  else{next=0;stamp=0}
+ }
+ for(const ev of ['pointerdown','pointerup','touchstart','touchend','keydown','wheel','resize'])window.addEventListener(ev,wake,{passive:true,capture:true});
+ document.addEventListener('visibilitychange',wake);
+ function rate(t){
+  if(web.parked)return 4;
+  if(web.portrait)return 8;
+  if(web.still&&t>=fastUntil)return 15;
+  if(web.quality==='low'||web.level===0||media.matches||steady)return 30;
+  return 60;
+ }
+ // Demand consecutive windows of missed deadlines, and give a slower
+ // handset a long cooldown before probing higher refresh again.
+ function sample(t,cost){
+  if(!settled&&web.booted){settled=true;quiet=t+1900}
+  if(web.still||web.portrait||web.parked||!web.booted||t<quiet||web.quality==='low'||media.matches){stamp=0;return}
+  if(!stamp||t-stamp>3500){
+   stamp=t;work=0;frames=0;return;
+  }
+  work+=cost;frames++;
+  const elapsed=t-stamp;
+  if(elapsed<1480)return;
+  const fps=frames*1000/elapsed,load=work/frames;
+  if(nowCap===60){
+   misses=(fps<48||load>17.8)?misses+1:0;
+   if(fps<35||misses>=2){
+    steady=true;misses=0;quiet=t+7600;probe=0;
+   }
+  }else if(steady&&web.level>0){
+   probe=load<11.9&&fps>28.6?probe+1:0;
+   if(probe>=6){steady=false;quiet=t+800;probe=0}
+  }
+  stamp=0;
+ }
+ web.frame=function(fn){
+  function tick(t){
+   const cap=rate(t);
+   const span=1000/cap;
+   if(cap!==nowCap){nowCap=cap;web.target=cap;next=t;stamp=0}
+   if(!immediate&&next>0&&t<next-1.6){requestAnimationFrame(tick);return}
+   if(immediate||!next||t-next>span*.88)next=t;
+   immediate=false;
+   next+=span;
+   const begin=performance.now();
+   fn(t);
+   sample(t,performance.now()-begin);
+  }
+  requestAnimationFrame(tick);
+ };
+})();
+
+// The same first-room shaders used by the renderer, linked while the
+// network is busy. Purely optional. No shader state, drawing or readback.
+let endPrime=false;
+async function prime(){
+ const file="blocks/3896c823959c2eb5db80.bin";
+ if(!file||!window.crypto?.subtle||navigator.connection?.saveData||(navigator.deviceMemory&&navigator.deviceMemory<3))return;
+ const c=await pieces;
+ let old=null;
+ try{old=await c?.match(file)}catch{}
+ if(endPrime||failed)return;
+ const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,stencil:false,preserveDrawingBuffer:!AliWeb.direct});
+ const ext=gl&&gl.getExtension('KHR_parallel_shader_compile');
+ if(!ext)return;
+ // Match the extension set used by the engine so a return visit can use
+ // the browser's compiled-program cache as well as its asset cache.
+ const supported=gl.getSupportedExtensions()||[];
+ for(const k of [])if(supported.includes(k))gl.getExtension(k);
+ const res=old||await fetchFile(file,{priority:'high'});
+ if(!res.ok||endPrime)return;
+ const source=new Uint8Array(await res.arrayBuffer());
+ if(endPrime||failed)return;
+ if(file!=='blocks/'+await signature(source,10)+'.bin'){
+  if(old)await c.delete(file);return;
+ }
+ if(!old)keep(c,file,source);
+ const stream=new Blob([source]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const [library,offers,plans]=await new Response(stream).json();
+ const route=AliWeb.quality==='low'?'low':AliWeb.requested==='festival'?'face':AliWeb.requested;
+ const passes=(plans[route]||plans.home).map(i=>offers[i]);
+ if(endPrime||failed)return;
+ const active=[],ready=[],info=new WeakMap(),sources=new WeakMap(),inputs=new WeakMap();
+ AliWeb.prepared={
+  count:0,
+  source(shader,src){sources.set(shader,src)},
+  attach(p,shader){const data=inputs.get(p)||[];data.push(shader);inputs.set(p,data)},
+  skip(p){inputs.delete(p)},
+  finish(){
+   // On warm loads the driver may still be linking at engine start. Let
+   // only a matching renderer request wait on its own pending link.
+   ready.push(...active.splice(0));
+  },
+  take(context,p){
+   const pair=inputs.get(p);inputs.delete(p);
+   if(gl!==context||!pair||pair.length!==2||gl.isContextLost())return null;
+   const a=sources.get(pair[0]),b=sources.get(pair[1]);
+   if(!a||!b)return null;
+   const match=ready.findIndex(program=>{
+    const [v,f]=info.get(program);
+    return (v===a&&f===b)||(v===b&&f===a);
+   });
+   if(match<0)return null;
+   const linked=ready.splice(match,1)[0];
+   if(!gl.getProgramParameter(linked,gl.LINK_STATUS)){gl.deleteProgram(linked);return null}
+   this.count++;
+   return linked;
+  },
+  expire(){
+   if(ready.length)setTimeout(()=>this.release(),5500);
+   else this.release();
+  },
+  release(){
+   ready.forEach(p=>gl.deleteProgram(p));ready.length=0;
+   performance.mark('ali-linked-'+this.count);
+   AliWeb.prepared=null;
+  }
+ };
+ const release=program=>gl.deleteProgram(program);
+ let complete=0;
+ try{
+  while(!endPrime&&!failed&&(active.length||passes.length)){
+   for(let i=active.length-1;i>=0;i--){
+    if(!gl.getProgramParameter(active[i],ext.COMPLETION_STATUS_KHR))continue;
+    const p=active[i];
+    if(gl.getProgramParameter(p,gl.LINK_STATUS))ready.push(p);
+    else release(p);
+    active.splice(i,1);complete++;
+   }
+   // Bound driver memory even on a browser with a very slow compiler.
+   for(let i=0;i<(old?10:2)&&passes.length&&active.length<(old?32:4);i++){
+    const pair=passes.shift(),prog=gl.createProgram();
+    if(!prog)return;
+    active.push(prog);const text=[];info.set(prog,text);
+    for(let k=0;k<2;k++){
+     const shader=gl.createShader(k?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);
+     if(!shader)return;
+     text[k]=pair[k].map(n=>library[n]).join('\n');gl.shaderSource(shader,text[k]);
+     gl.compileShader(shader);gl.attachShader(prog,shader);gl.deleteShader(shader);
+    }
+    gl.linkProgram(prog);
+   }
+   await pause(old?8:28);
+  }
+ }finally{
+  active.forEach(release);
+  performance.mark('ali-prime-'+complete);
+ }
+}
+prime().catch(()=>{});
+
+// The engine mounts only finished packs. No pause, reload or new save
+// slot is needed to start using a destination downloaded in the background.
+let runtime=null,busy=0,missed=0;
+function notice(){
+ const waiting=(AliWeb.priority|AliWeb.resumeMask)&~AliWeb.mounted;
+ const message=$('parcelStatus');
+ const retry=missed&waiting;
+ message.hidden=!(started&&waiting);
+ if(retry){
+  message.textContent='暂时没有连上，点此重试';
+  message.disabled=false;
+ }else if(waiting){
+  message.disabled=true;
+  message.textContent='正在准备'+labels[files.findIndex((f,i)=>waiting&(1<<i))]+'…';
+ }
+}
+function queueExtras(){
+ if(failed||!runtime)return;
+ let left=15&~(missed|busy|AliWeb.packMask);
+ while(left){
+  const preferred=left&(AliWeb.resumeMask|AliWeb.priority|placeBit());
+  if(busy&&!preferred)break;
+  const mask=preferred||left,bit=mask&-mask;
+  const file=files[Math.log2(bit)];
+  busy|=bit;left&=~bit;
+  assemble(groups[file],key=>part(key,true)).then(data=>{
+   runtime.copyToFS('/'+file,data.buffer);
+   AliWeb.packMask|=bit;
+   performance.mark('ali-'+file);
+  }).catch(()=>{
+   missed|=bit;
+   if(bit&AliWeb.resumeMask)fail('暂时无法回到原场景，请联网后重试，存档已保留。');
+  }).finally(()=>{
+   busy&=~bit;
+   notice();
+   if(AliWeb.packMask===15){
+    migration=null;
+    AliWeb.partsState='complete';
+    performance.mark('ali-all-parts');
+    }else{
+    queueExtras();
+    if(!busy)migration=null;
+   }
+  });
+ }
+ notice();
+}
+function retryMissing(){
+ if(!missed)return;
+ missed=0;
+ queueExtras();
+}
+$('parcelStatus').onclick=retryMissing;
+addEventListener('online',retryMissing);
+AliWeb.need=function(bit){
+ const first=!(this.priority&bit);
+ this.priority|=bit;
+ if(first)missed&=~bit;
+ if(runtime)queueExtras();
+};
+AliWeb.cancelNeed=function(bit){
+ this.priority&=~bit;
+ notice();
+};
+AliWeb.receipt=function(bits){
+ this.mounted=bits;
+ this.priority&=~bits;
+ notice();
+ if(bits===15)performance.mark('ali-offline-ready');
+};
+AliWeb.packFailure=function(bit){
+ this.packError=bit;
+ if(bit&this.resumeMask)fail('场景未能准备好，请重试，存档会保留。');
+ else{AliWeb.packMask&=~bit;missed|=bit;notice()}
+};
 async function launch(){
  if(failed)return;
  if(typeof Engine==='undefined')return fail('请联网后重试。');
  if(Engine.getMissingFeatures({threads:false}).length)return fail('请在支持 WebGL 2 的 Safari 或 Chrome 打开。');
- if('serviceWorker' in navigator && isSecureContext){
+ if('serviceWorker' in navigator&&isSecureContext){
   navigator.serviceWorker.register('index.service.worker.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
  }
  const game=new Engine(config);
- await game.startGame({canvas});
+ const [data]=await Promise.all([homeReady,game.init('index')]);
+ if(failed||!data)return;
+ // Use the same basename and the same user directory for old and new saves.
+ endPrime=true;AliWeb.prepared?.finish();window.fetch=fetchFile;
+ game.copyToFS('index.pck',data.buffer);
+ homeReady=null;
+ performance.mark('ali-engine');
+ await game.start({canvas,args:['--main-pack','index.pck']});
  if(failed)return;
+ runtime=game;
+ if(AliWeb.resumeMask){
+  progress();queueExtras();
+  while(AliWeb.resumeMask&&!failed)await pause(25);
+  if(failed)return;
+ }
  started=true;
  window.AliWeb.booted=true;
  document.querySelectorAll('.quick,.quality').forEach(el=>el.hidden=true);
- $('mobileProgress').textContent='小屋已准备好';$('vertical').hidden=true;$('mobileTip').hidden=true;
+ $('mobileProgress').textContent='小屋已准备好';
+ $('vertical').hidden=true;$('mobileTip').hidden=true;
  $('start').hidden=true;canvas.focus();fit();
  performance.mark('ali-launched');
+ AliWeb.prepared?.expire();
+ // Let the first input frame paint before filling the offline cache.
+ requestAnimationFrame(()=>requestAnimationFrame(queueExtras));
 }
-document.addEventListener('DOMContentLoaded',()=>launch().catch(()=>fail('请检查网络后重试，已缓存的部分会保留。')),{once:true});
+document.addEventListener('DOMContentLoaded',()=>launch().catch(e=>{console.error('Home startup',String(e));fail('请检查网络后重试，已缓存的部分会保留。')}),{once:true});
+
 </script></body></html>
