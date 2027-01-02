@@ -622,7 +622,7 @@ config.serviceWorker='';
 // network is busy. Purely optional. No shader state, drawing or readback.
 let endPrime=false;
 async function prime(){
- const file="blocks/3896c823959c2eb5db80.bin";
+ const file="blocks/efdf6d5691ac7ea8ece5.bin";
  if(!file||!window.crypto?.subtle||navigator.connection?.saveData||(navigator.deviceMemory&&navigator.deviceMemory<3))return;
  const c=await pieces;
  let old=null;
@@ -646,9 +646,27 @@ async function prime(){
  const stream=new Blob([source]).stream().pipeThrough(new DecompressionStream('gzip'));
  const [library,offers,plans]=await new Response(stream).json();
  const route=AliWeb.quality==='low'?'low':AliWeb.requested==='festival'?'face':AliWeb.requested;
- const passes=(plans[route]||plans.home).map(i=>offers[i]);
+ const first=plans[route]||plans.home;
+ const morning=(route==='low'?plans.morning_low:first===plans.home?plans.morning:[])||[];
+ const passes=first.concat(morning).map(i=>offers[i]);
  if(endPrime||failed)return;
  const active=[],ready=[],info=new WeakMap(),sources=new WeakMap(),inputs=new WeakMap();
+ let expiry=0;
+ // These operations do not touch the bound program or framebuffer.
+ function link(pair){
+  const prog=gl.createProgram();
+  if(!prog)return null;
+  const text=[];info.set(prog,text);
+  for(let k=0;k<2;k++){
+   const shader=gl.createShader(k?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);
+   if(!shader){gl.deleteProgram(prog);return null}
+   text[k]=pair[k].map(n=>library[n]).join('\n');
+   gl.shaderSource(shader,text[k]);
+   gl.compileShader(shader);gl.attachShader(prog,shader);gl.deleteShader(shader);
+  }
+  gl.linkProgram(prog);
+  return prog;
+ }
  AliWeb.prepared={
   count:0,
   source(shader,src){sources.set(shader,src)},
@@ -672,13 +690,30 @@ async function prime(){
    const linked=ready.splice(match,1)[0];
    if(!gl.getProgramParameter(linked,gl.LINK_STATUS)){gl.deleteProgram(linked);return null}
    this.count++;
+   if(expiry&&!ready.length&&!passes.length)this.release();
    return linked;
   },
   expire(){
-   if(ready.length)setTimeout(()=>this.release(),5500);
-   else this.release();
+   // On a very fast connection the engine may beat the preparatory work.
+   // It has already compiled any missing startup programs. Only the small
+   // set for the first outfit and the mirror can still be useful here.
+   const remaining=passes.filter(pair=>morning.some(i=>offers[i]===pair));
+   passes.length=0;passes.push(...remaining);
+   if(!ready.length&&!passes.length){this.release();return}
+   expiry=setTimeout(()=>this.release(),morning.length?26000:5500);
+   const addOne=()=>{
+    if(!passes.length||AliWeb.prepared!==this||gl.isContextLost())return;
+    try{
+     const prog=link(passes.shift());
+     if(prog)ready.push(prog);
+    }catch{return}
+    if(passes.length)setTimeout(addOne,235);
+   };
+   if(passes.length)setTimeout(addOne,510);
   },
   release(){
+   if(AliWeb.prepared!==this)return;
+   clearTimeout(expiry);
    ready.forEach(p=>gl.deleteProgram(p));ready.length=0;
    performance.mark('ali-linked-'+this.count);
    AliWeb.prepared=null;
@@ -697,16 +732,9 @@ async function prime(){
    }
    // Bound driver memory even on a browser with a very slow compiler.
    for(let i=0;i<(old?10:2)&&passes.length&&active.length<(old?32:4);i++){
-    const pair=passes.shift(),prog=gl.createProgram();
+    const prog=link(passes[0]);
     if(!prog)return;
-    active.push(prog);const text=[];info.set(prog,text);
-    for(let k=0;k<2;k++){
-     const shader=gl.createShader(k?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);
-     if(!shader)return;
-     text[k]=pair[k].map(n=>library[n]).join('\n');gl.shaderSource(shader,text[k]);
-     gl.compileShader(shader);gl.attachShader(prog,shader);gl.deleteShader(shader);
-    }
-    gl.linkProgram(prog);
+    passes.shift();active.push(prog);
    }
    await pause(old?8:28);
   }
